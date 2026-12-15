@@ -1,6 +1,5 @@
 // @ts-check
 import { defineConfig } from "astro/config";
-import tailwind from "@astrojs/tailwind";
 import sitemap from "@astrojs/sitemap";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -20,11 +19,6 @@ export default defineConfig({
   site: "https://igorcsis.github.io",
   base: "/ridgeview-remodeling-demo",
   integrations: [
-    tailwind({
-      // We inject Tailwind's base stylesheet ourselves in global.css so our
-      // own base layer can sit alongside it rather than fight it.
-      applyBaseStyles: false,
-    }),
     sitemap({
       // The thank-you page is a post-conversion destination, not a landing
       // page. It carries noindex, so keep it out of the sitemap too.
@@ -32,6 +26,12 @@ export default defineConfig({
     }),
   ],
   vite: {
+    build: {
+      // Keep min-width media queries. Without this, the CSS minifier in Astro 7
+      // rewrites them as (width>=...) range syntax, which Safari before 16.4
+      // ignores, so older iPhones would get the mobile layout at every width.
+      cssTarget: ["chrome87", "edge88", "firefox78", "safari14"],
+    },
     resolve: {
       alias: {
         "@components": path.resolve(__dirname, "./src/components"),
