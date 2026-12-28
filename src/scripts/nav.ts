@@ -18,7 +18,7 @@ function initMobileMenu(): void {
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     // max-height animates; height:auto does not.
-    menu.style.maxHeight = open ? "26rem" : "0px";
+    menu.style.maxHeight = open ? "32rem" : "0px";
     bars.forEach((bar) => {
       const isTop = bar.dataset.bar === "top";
       bar.style.transform = open

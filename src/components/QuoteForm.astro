@@ -18,6 +18,7 @@
  */
 import { quoteForm, business } from "../data/content";
 import Icon from "@components/Icon.astro";
+import { withBase } from "../lib/paths";
 
 const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? "";
 const isConfigured = accessKey.length > 0;
@@ -28,8 +29,8 @@ const isConfigured = accessKey.length > 0;
 // goes in the hidden field. The scripted path navigates using the relative
 // path instead, because an absolute production URL would send anyone
 // previewing the site on another origin off to the live domain mid-submit.
-const thanksPath = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/thanks/`;
-const thanksUrl = new URL(thanksPath, Astro.site ?? "https://igorcsis.github.io").href;
+const thanksPath = withBase("thanks/");
+const thanksUrl = new URL(thanksPath, Astro.site ?? "https://ridgeview-demo.pages.dev").href;
 
 const f = quoteForm.fields;
 ---

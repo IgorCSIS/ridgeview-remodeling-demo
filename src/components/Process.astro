@@ -19,9 +19,9 @@ import divider from "@assets/section-divider.svg?raw";
       <p class="t-lead mt-5 !text-sand-400">{process.intro}</p>
     </div>
 
-    <ol class="mt-12 grid gap-5 lg:grid-cols-3">
+    <ol class="mt-12 grid gap-5 lg:grid-cols-3" data-stagger>
       {process.steps.map((step, i) => (
-        <li class="card flex flex-col p-7" data-reveal style={`transition-delay:${i * 80}ms`}>
+        <li class="card flex flex-col p-7" data-reveal data-reveal-delay={i * 80}>
           <div class="flex items-center justify-between">
             <Icon name={step.icon as any} class="h-9 w-9 text-accentDark" />
             <span class="text-label font-semibold uppercase text-sand-400">{step.step}</span>

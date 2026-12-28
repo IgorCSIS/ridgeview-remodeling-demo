@@ -16,6 +16,7 @@
 import { nav, business, demoNotice, hero } from "../data/content";
 import Icon from "@components/Icon.astro";
 import logo from "@assets/logo-lockup.svg?raw";
+import { withBase } from "../lib/paths";
 
 interface Props {
   /**
@@ -32,7 +33,7 @@ interface Props {
 
 const { cta = "quote" } = Astro.props;
 
-const homeHref = import.meta.env.BASE_URL;
+const homeHref = withBase();
 const primaryCta =
   cta === "home"
     ? { label: "Back to home", href: homeHref }
@@ -57,7 +58,7 @@ const showCall = cta !== "home";
 <header class="site-header sticky top-0 z-40" style="height: var(--header-h)">
   <nav class="mx-auto flex h-full max-w-content items-center justify-between gap-6 px-5 sm:px-8" aria-label="Primary">
     <a href="#top" class="flex items-center text-ink-800" aria-label={`${business.name}, home`}>
-      <span class="block w-[168px] sm:w-[196px]" set:html={logo} />
+      <span class="block w-[168px] sm:w-[196px]" data-brand-draw set:html={logo} />
     </a>
 
     <ul class="hidden items-center gap-7 lg:flex">

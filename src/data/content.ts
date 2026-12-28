@@ -28,15 +28,16 @@ export const business = {
   email: "hello@ridgeviewremodeling.example",
   region: "East County San Diego",
   cities: ["El Cajon", "La Mesa", "Santee", "Alpine", "Rancho San Diego"],
-  portfolioUrl: "https://igorcsis.github.io/niftyai-portfolio/",
+  portfolioUrl: "https://niftystudio.pages.dev/",
   builtBy: "Igor Lima",
+  studio: "Nifty Studio",
 } as const;
 
 export const demoNotice = {
   short: "Demo site",
-  body: "Ridgeview Remodeling is a fictional company. This site was built by Igor Lima to show how a contractor's website should work.",
+  body: "Ridgeview Remodeling is a fictional company. This site was built by Igor Lima of Nifty Studio to show how a contractor's website should work.",
   linkLabel: "See who built it",
-  linkHref: "https://igorcsis.github.io/niftyai-portfolio/",
+  linkHref: "https://niftystudio.pages.dev/",
 } as const;
 
 export const meta = {
@@ -49,6 +50,7 @@ export const nav = [
   { label: "Services", href: "#services" },
   { label: "Process", href: "#process" },
   { label: "Projects", href: "#projects" },
+  { label: "Estimate", href: "#estimate" },
   { label: "Reviews", href: "#reviews" },
   { label: "FAQ", href: "#faq" },
 ] as const;
@@ -140,6 +142,27 @@ export const costs = {
   ],
   footnote:
     "Ranges, not quotes. Your written quote gives the real number line by line, before you sign anything.",
+} as const;
+
+export const estimator = {
+  eyebrow: "Ballpark",
+  title: "See a range before you write",
+  intro:
+    "Pick the project, the finish, and a rough size. The range updates as you go. It is a planning number for East County, not a quote. The written quote is still the real figure.",
+  types: [
+    { id: "kitchen", label: "Kitchen" },
+    { id: "bathroom", label: "Bathroom" },
+    { id: "adu", label: "ADU" },
+    { id: "wholehome", label: "Whole Home" },
+  ],
+  finishes: [
+    { id: "essential", label: "Essential", note: "Solid materials, clean work, no specialty upgrades." },
+    { id: "custom", label: "Custom", note: "The finish most of our East County jobs land on." },
+    { id: "architectural", label: "Architectural", note: "Higher-spec cabinets, tile, and detailing." },
+  ],
+  sendLabel: "Use this in the quote form",
+  footnote:
+    "Ranges, not quotes. Hidden conditions, permits, and finish choices still move the number. Your written quote gives the real figure line by line.",
 } as const;
 
 export const serviceArea = {
@@ -422,5 +445,6 @@ export const footer = {
   blurb:
     "Ridgeview Remodeling. Kitchens, bathrooms, ADUs, and whole-home remodels in East County San Diego. Serving El Cajon, La Mesa, Santee, Alpine, and Rancho San Diego.",
   demoNotice:
-    "Ridgeview Remodeling is a fictional brand. This site is a portfolio sample built by Igor Lima to demonstrate design and copywriting work.",
+    "Ridgeview Remodeling is a fictional brand. This site is a portfolio sample built by Igor Lima of Nifty Studio to demonstrate design and copywriting work.",
+  creditLabel: "Nifty Studio / Igor Lima",
 } as const;

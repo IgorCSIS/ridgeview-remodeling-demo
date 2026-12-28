@@ -3,6 +3,6 @@ User-agent: *
 Allow: /
 
 # The thank-you page is a post-conversion destination, not a landing page.
-Disallow: /ridgeview-remodeling-demo/thanks/
+Disallow: /thanks/
 
-Sitemap: https://igorcsis.github.io/ridgeview-remodeling-demo/sitemap-index.xml
+Sitemap: /sitemap-index.xml

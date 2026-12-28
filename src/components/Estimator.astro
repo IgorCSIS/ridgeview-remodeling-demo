@@ -1,0 +1,126 @@
+---
+/**
+ * Ballpark remodel estimator.
+ *
+ * Sits after the published cost bands so a visitor can move from the
+ * posted ranges to a number that matches their project, finish, and size.
+ * The result is a planning range. The quote form is still the conversion
+ * action, and the send button only prefills that form.
+ */
+import { estimator } from "../data/content";
+import Icon from "@components/Icon.astro";
+---
+
+<section id="estimate" class="bg-sand-200 py-section lg:py-section-lg">
+  <div class="mx-auto max-w-content px-5 sm:px-8">
+    <div class="max-w-2xl" data-reveal>
+      <p class="eyebrow">{estimator.eyebrow}</p>
+      <h2 class="t-h2 mt-5">{estimator.title}</h2>
+      <p class="t-lead mt-5">{estimator.intro}</p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12" data-estimator>
+      <div class="card min-w-0 p-6 sm:p-8 lg:col-span-7" data-reveal>
+        <fieldset>
+          <legend class="text-label font-semibold uppercase text-ink-500">Project type</legend>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2">
+            {estimator.types.map((item) => (
+              <button
+                type="button"
+                class="estimate-choice"
+                data-estimate-type={item.id}
+                aria-pressed={item.id === "kitchen" ? "true" : "false"}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="mt-8">
+          <legend class="text-label font-semibold uppercase text-ink-500">Finish tier</legend>
+          <div class="mt-4 grid gap-3">
+            {estimator.finishes.map((item) => (
+              <button
+                type="button"
+                class="estimate-choice estimate-choice-stack"
+                data-estimate-finish={item.id}
+                aria-pressed={item.id === "custom" ? "true" : "false"}
+              >
+                <span class="font-semibold">{item.label}</span>
+                <span class="mt-1 block text-small font-normal text-ink-500">{item.note}</span>
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        <div class="mt-8">
+          <label class="field-label" for="estimate-scope">Approximate size or scope</label>
+          <select id="estimate-scope" class="field" data-estimate-scope>
+            <option value="compact">Compact, under 120 sq ft</option>
+            <option value="standard" selected>Standard, 120 to 200 sq ft</option>
+            <option value="large">Large, over 200 sq ft</option>
+          </select>
+        </div>
+      </div>
+
+      <aside class="card flex min-w-0 flex-col p-6 sm:p-8 lg:col-span-5" data-reveal>
+        <p class="text-label font-semibold uppercase text-ink-500">Live ballpark</p>
+        <p class="mt-4 font-display text-h2 font-semibold text-ember-700" data-estimate-price>
+          $75,000 to $100,000
+        </p>
+        <p class="mt-3 text-small text-ink-600" data-estimate-timeline>8 to 10 weeks</p>
+        <p class="mt-4 text-small text-ink-600" data-estimate-note>
+          Kitchen remodel, Custom finish, Standard, 120 to 200 sq ft. Planning range for East County, not a quote.
+        </p>
+        <button type="button" class="btn btn-primary mt-8 w-full" data-estimate-send>
+          {estimator.sendLabel}
+          <Icon name="arrow" class="h-4 w-4 shrink-0" />
+        </button>
+        <p class="mt-4 text-small text-ink-500">{estimator.footnote}</p>
+        <noscript>
+          <p class="mt-4 text-small text-ink-600">
+            Scripting is off, so this panel shows the default kitchen range. The cost bands above still list the published East County figures, and the quote form below still works.
+          </p>
+        </noscript>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .estimate-choice {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 3rem;
+    border-radius: 0.75rem;
+    background: theme("colors.sand.50");
+    padding: 0.85rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    color: theme("colors.ink.800");
+    box-shadow: inset 0 0 0 1px theme("colors.line.strong");
+    transition:
+      box-shadow 200ms var(--ease-hover),
+      background-color 200ms var(--ease-hover);
+  }
+
+  .estimate-choice-stack { font-weight: 500; }
+
+  .estimate-choice[aria-pressed="true"] {
+    background: theme("colors.sand.100");
+    box-shadow: inset 0 0 0 2px theme("colors.ember.600");
+  }
+
+  @media (hover: hover) {
+    .estimate-choice:hover {
+      box-shadow: inset 0 0 0 1px theme("colors.ink.600");
+    }
+
+    .estimate-choice[aria-pressed="true"]:hover {
+      box-shadow: inset 0 0 0 2px theme("colors.ember.700");
+    }
+  }
+</style>
