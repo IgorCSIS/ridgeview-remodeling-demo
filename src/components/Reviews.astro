@@ -22,9 +22,9 @@ import { reviews } from "../data/content";
       </p>
     </div>
 
-    <ul class="mt-10 grid gap-5 sm:grid-cols-2">
+    <ul class="mt-10 grid gap-5 sm:grid-cols-2" data-stagger>
       {reviews.items.map((item, i) => (
-        <li class="card relative p-7" data-reveal style={`transition-delay:${i * 70}ms`}>
+        <li class="card relative p-7" data-reveal data-reveal-delay={i * 70}>
           <span class="absolute right-5 top-5 text-label font-semibold uppercase tracking-[0.13em] text-ink-500">
             Sample
           </span>

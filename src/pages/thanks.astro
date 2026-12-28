@@ -18,9 +18,10 @@
 import Layout from "@layouts/Layout.astro";
 import { thanks, business } from "../data/content";
 import Icon from "@components/Icon.astro";
+import { withBase } from "../lib/paths";
 ---
 
-<Layout title={`Thanks | ${business.name}`} description="We got your request." noindex={true} navCta="home">
+<Layout title={`Thanks | ${business.name}`} description="We got your request." noindex={true} navCta="home" includeCatalog={false}>
   <section class="band-dark">
     <div class="mx-auto max-w-content px-5 py-16 sm:px-8 sm:py-24">
       <div class="max-w-2xl">
@@ -77,7 +78,7 @@ import Icon from "@components/Icon.astro";
       </div>
 
       <p class="mt-10">
-        <a href={import.meta.env.BASE_URL} class="btn btn-secondary">Back to the site</a>
+        <a href={withBase()} class="btn btn-secondary">Back to the site</a>
       </p>
     </div>
   </section>

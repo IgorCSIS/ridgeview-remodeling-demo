@@ -6,7 +6,7 @@
   <a href="https://github.com/IgorCSIS/ridgeview-remodeling-demo/actions"><img src="https://img.shields.io/github/actions/workflow/status/IgorCSIS/ridgeview-remodeling-demo/deploy.yml?branch=main&label=build&labelColor=05111D&color=C2410C&style=flat-square" alt="Build status"></a>
   <img src="https://img.shields.io/badge/astro-4-C2410C?labelColor=05111D&style=flat-square" alt="Astro 4">
   <img src="https://img.shields.io/badge/tailwind-3-C2410C?labelColor=05111D&style=flat-square" alt="Tailwind 3">
-  <img src="https://img.shields.io/badge/hosting-%240%20on%20GitHub%20Pages-C2410C?labelColor=05111D&style=flat-square" alt="Free to host on GitHub Pages">
+  <img src="https://img.shields.io/badge/hosting-%240%20on%20Cloudflare%20Pages-C2410C?labelColor=05111D&style=flat-square" alt="Free to host on Cloudflare Pages">
   <img src="https://img.shields.io/badge/license-MIT-C2410C?labelColor=05111D&style=flat-square" alt="MIT licensed">
 </p>
 
@@ -15,14 +15,15 @@
 A demo contractor marketing site for kitchens, bathrooms, ADUs and whole-home
 remodels in El Cajon and the rest of East County San Diego. Services, the
 process spelled out step by step, honest price ranges instead of call for
-pricing, an FAQ, and a quote form that actually delivers. Astro and Tailwind,
-static on GitHub Pages, with a free lead-alert layer behind the form.
+pricing, a ballpark estimator, an FAQ, and a quote form that actually delivers.
+Astro and Tailwind, static on Cloudflare Pages, with a free lead-alert layer
+behind the form.
 
-**Live site:** https://igorcsis.github.io/ridgeview-remodeling-demo/  
-**Stack:** Astro 4, Tailwind 3, TypeScript. Static output, no server to pay for.
+**Live site:** https://ridgeview-demo.pages.dev/  
+**Stack:** Astro 4, Tailwind 3, TypeScript, GSAP, Lenis. Static output, no server to pay for.
 
 > **Ridgeview Remodeling is a fictional company.** It does not exist, has no license, and has never
-> built anything. This site is a portfolio sample built by [Igor Lima](https://igorcsis.github.io/niftyai-portfolio/)
+> built anything. This site is a portfolio sample built by [Igor Lima of Nifty Studio](https://niftystudio.pages.dev/)
 > to show what a contractor's website should look like and how the lead flow behind it works.
 > Every review on the page is a written sample and is labeled as one. The structured data says the
 > same thing, so a crawler reading only the JSON-LD cannot mistake it for a real business either.
@@ -75,7 +76,8 @@ replies: https://igorcsis.github.io/lead-followup/
 | Layer | Choice | Why |
 |---|---|---|
 | Framework | **Astro 4 + Tailwind 3** | Ships static HTML with almost no JavaScript. A React SPA would ship a client app this page does not need, and Next.js is overkill with pickier free hosting. |
-| Host | **GitHub Pages** | Free forever on a public repo, no card, no cold starts. |
+| Motion | **GSAP 3.15 + Lenis** | Hero headline reveal, lockup draw, and card entrances. Skipped entirely when the visitor asks for reduced motion. |
+| Host | **Cloudflare Pages** | Free static hosting at the domain root. `SITE_URL` and `BASE_PATH` can point a build at another origin or subpath. |
 | Forms | **Web3Forms** | Free tier around 250 submissions a month, versus roughly 50 on Formspree. Emails the owner directly. No paid webhook needed. |
 | Automation | Form → owner email → thank-you page | Zero ongoing cost. No Twilio, because SMS costs money per message. |
 | Python tool | `tools/lead_followup_drafter.py` | Deterministic templates, no API key, no network. |
@@ -88,12 +90,14 @@ Total running cost: **$0**.
 Requires Node 18 or newer, built on Node 22.
 
 ```bash
-pnpm install
+npm install
 cp .env.example .env     # then paste your Web3Forms key
-pnpm dev                 # http://localhost:4321/ridgeview-remodeling-demo
+npm run dev              # http://localhost:4321/
 
-pnpm build && pnpm preview
+npm run build && npm run preview
 ```
+
+`SITE_URL` defaults to `https://ridgeview-demo.pages.dev` and `BASE_PATH` defaults to `/`. Set either one if a build needs a different origin or a subpath.
 
 ## Wiring up the form (about two minutes)
 
@@ -117,12 +121,20 @@ Every field, in a plain email. Field names are the email labels, so the message 
 
 ## Deploying
 
-Every push to `main` runs `.github/workflows/deploy.yml`, which builds and publishes to Pages.
-Before the first deploy, enable it once:
+Production is meant for Cloudflare Pages at the domain root.
+
+1. Connect this repository in Cloudflare Pages.
+2. Build command: `npm ci && npm run build`
+3. Output directory: `dist`
+4. Optional environment variables: `PUBLIC_WEB3FORMS_ACCESS_KEY`, `PUBLIC_SHEET_ENDPOINT`, `SITE_URL`, `BASE_PATH`
+
+The default build already emits asset URLs, the sitemap, and `robots.txt` for `/`.
+
+The GitHub Actions workflow in `.github/workflows/deploy.yml` still builds the site on every push and pull request. When it publishes to GitHub Pages it sets `SITE_URL` and `BASE_PATH` so that subpath deploy keeps working. Before the first Pages deploy, enable it once:
 
 **Settings → Pages → Source: GitHub Actions**
 
-Without that toggle the workflow runs green and nothing goes live.
+Without that toggle the workflow runs green and nothing goes live on Pages.
 
 ## The Python tool
 
@@ -155,6 +167,7 @@ Almost everything is one file: **`src/data/content.ts`**. The components render 
 | Headline, subcopy, CTAs | `hero` |
 | Services and their bullets | `services` |
 | **Price bands** | `costs` |
+| Ballpark estimator copy | `estimator` |
 | Project captions | `projects` |
 | Reviews | `reviews` |
 | FAQ | `faq` |
@@ -227,9 +240,9 @@ much easier to sell once they can see it.
   4.5:1 for body text or 3:1 for large text and control boundaries. Two pairings that fail are
   documented in `tailwind.config.mjs` and never used.
 - Interactive targets are at least 48px. Focus rings are visible on both the light and dark bands.
-- `prefers-reduced-motion` removes every transform and length change, and content still ends visible.
+- `prefers-reduced-motion` skips Lenis and GSAP, removes every transform and length change, and content still ends visible.
 - The FAQ is native `<details>`, and the form posts natively, so the page works with JavaScript off.
-- No render-blocking web font, no carousel, no client framework. About 5KB of hand-written JS.
+- No carousel and no client framework. Motion is GSAP and Lenis, loaded only in the browser.
 
 ## License
 

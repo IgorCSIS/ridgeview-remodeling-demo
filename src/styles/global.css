@@ -84,12 +84,19 @@
       transition-delay: 0ms !important;
     }
 
-    [data-reveal] {
+    [data-reveal],
+    [data-split],
+    [data-hero-fade] {
       opacity: 1 !important;
       transform: none !important;
     }
 
     .eyebrow::before { transform: scaleX(1) !important; }
+
+    [data-brand-fill],
+    [data-draw] { opacity: 1 !important; }
+
+    [data-draw-overlay] { opacity: 0 !important; }
   }
 }
 
@@ -325,6 +332,31 @@
     opacity: 1;
     transform: none;
   }
+
+  /* Motion starts hidden only after the inline head script adds html.motion.
+     If that script never runs, or the motion module never reports ready,
+     the timeout in Layout.astro strips the class and content stays visible. */
+  html.motion [data-split],
+  html.motion [data-hero-fade] {
+    opacity: 0;
+  }
+
+  html.motion [data-reveal]:not(.is-visible) {
+    opacity: 0;
+  }
+
+  .split-line {
+    will-change: transform;
+  }
+
+  .split-line-mask {
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  [data-draw-overlay] { opacity: 0; }
+
+  html.motion [data-brand-draw] [data-brand-fill] { opacity: 0; }
 
   /* ---------------------------------------------------------------
      Nav

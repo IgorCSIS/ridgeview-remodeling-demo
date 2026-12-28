@@ -7,18 +7,38 @@ import path from "node:path";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+const site = (process.env.SITE_URL ?? "https://ridgeview-demo.pages.dev").replace(/\/$/, "");
+
+/**
+ * Normalize BASE_PATH so Astro always receives either "/" or a leading-slash
+ * path with no trailing slash. Cloudflare Pages serves this demo at the
+ * domain root, so the default is "/".
+ *
+ * Parameters:
+ *   value (string | undefined): Raw BASE_PATH from the environment.
+ *
+ * Returns:
+ *   string: A normalized Astro `base` value.
+ */
+function normalizeBase(value) {
+  if (!value || value === "/") return "/";
+  const withLead = value.startsWith("/") ? value : `/${value}`;
+  return withLead.endsWith("/") ? withLead.slice(0, -1) : withLead;
+}
+
+const base = normalizeBase(process.env.BASE_PATH ?? "/");
+
 /**
  * Astro config for the Ridgeview Remodeling demo.
  *
- * `site` and `base` both matter for GitHub Pages. Deploying to
- * <user>.github.io/<repo> means every internal link and asset URL has to
- * carry the repo name, or it 404s in production while working fine locally.
- * If this ever moves to a custom domain, set `site` to the apex and delete
- * `base`.
+ * Production lives on Cloudflare Pages at the domain root. SITE_URL and
+ * BASE_PATH can override the defaults if a later build needs a different
+ * origin or a subpath.
  */
 export default defineConfig({
-  site: "https://igorcsis.github.io",
-  base: "/ridgeview-remodeling-demo",
+  site,
+  base,
+  trailingSlash: "always",
   integrations: [
     tailwind({
       // We inject Tailwind's base stylesheet ourselves in global.css so our
