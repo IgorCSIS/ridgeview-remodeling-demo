@@ -173,6 +173,8 @@ export function initEstimator(): void {
   const priceEl = root.querySelector<HTMLElement>("[data-estimate-price]");
   const timelineEl = root.querySelector<HTMLElement>("[data-estimate-timeline]");
   const noteEl = root.querySelector<HTMLElement>("[data-estimate-note]");
+  const finishNote = root.querySelector<HTMLElement>("[data-estimate-finish-note]");
+  const pictures = Array.from(root.querySelectorAll<HTMLElement>("[data-estimate-room]"));
   const send = root.querySelector<HTMLButtonElement>("[data-estimate-send]");
 
   let project: ProjectId = "kitchen";
@@ -188,7 +190,12 @@ export function initEstimator(): void {
       button.setAttribute("aria-pressed", String(button.dataset.estimateType === project));
     });
     finishButtons.forEach((button) => {
-      button.setAttribute("aria-pressed", String(button.dataset.estimateFinish === finish));
+      const chosen = button.dataset.estimateFinish === finish;
+      button.setAttribute("aria-pressed", String(chosen));
+      if (chosen && finishNote) finishNote.textContent = button.dataset.note ?? "";
+    });
+    pictures.forEach((picture) => {
+      picture.classList.toggle("is-shown", picture.dataset.estimateRoom === project);
     });
 
     const band = currentBand();
@@ -204,14 +211,20 @@ export function initEstimator(): void {
 
   if (scopeSelect) fillScopes(scopeSelect, project, "standard");
 
+  const pickProject = (next: string): void => {
+    if (!isProjectId(next) || !scopeSelect) return;
+    project = next;
+    fillScopes(scopeSelect, project);
+    render();
+  };
+
   typeButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const next = button.dataset.estimateType ?? "";
-      if (!isProjectId(next) || !scopeSelect) return;
-      project = next;
-      fillScopes(scopeSelect, project);
-      render();
-    });
+    button.addEventListener("click", () => pickProject(button.dataset.estimateType ?? ""));
+  });
+
+  // "Price a kitchen" and its siblings arrive with the project already picked.
+  document.querySelectorAll<HTMLElement>("[data-estimate-pick]").forEach((link) => {
+    link.addEventListener("click", () => pickProject(link.dataset.estimatePick ?? ""));
   });
 
   finishButtons.forEach((button) => {

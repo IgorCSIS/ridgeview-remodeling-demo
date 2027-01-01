@@ -21,7 +21,7 @@
 import "../styles/global.css";
 import Nav from "@components/Nav.astro";
 import Footer from "@components/Footer.astro";
-import { business, meta, faq, services } from "../data/content";
+import { business, meta, faq, rooms, wholeHome } from "../data/content";
 import { canonicalHref, withBase } from "../lib/paths";
 
 interface Props {
@@ -82,9 +82,9 @@ const contractorSchema = {
 };
 
 const serviceSchemas = includeCatalog
-  ? services.items.map((item) => ({
+  ? [...rooms.items, { ...wholeHome, estimate: "wholehome" }].map((item) => ({
       "@type": "Service",
-      "@id": `${homeUrl}#service-${item.icon}`,
+      "@id": `${homeUrl}#service-${item.estimate}`,
       name: item.name,
       description: item.body,
       provider: { "@id": `${homeUrl}#business` },
@@ -145,7 +145,7 @@ const jsonLd = {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,500..600,0,0&family=Libre+Franklin:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,500..700,0..100,0&family=Libre+Franklin:wght@400;500;600&display=swap"
     />
 
     <!-- Scroll reveals start hidden in CSS so nothing flashes before the
@@ -156,7 +156,6 @@ const jsonLd = {
         [data-reveal],
         [data-split],
         [data-hero-fade] { opacity: 1 !important; transform: none !important; }
-        .eyebrow::before { transform: scaleX(1) !important; }
         [data-brand-fill],
         [data-draw] { opacity: 1 !important; }
         [data-draw-overlay] { opacity: 0 !important; }

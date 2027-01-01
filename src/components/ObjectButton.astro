@@ -1,0 +1,141 @@
+---
+/**
+ * The page's main buttons, made as the things a remodeler handles.
+ *
+ * Each one is a link with a real text label over rendered layers. The layers
+ * move the way the object does: the tape pays out, the plan unrolls, the
+ * drawer opens, water beads on the tile, the garage door lifts, the switch
+ * flips. Only the buttons that lead to a price or the projects get this.
+ * Everything else uses the plain capsule in global.css.
+ *
+ * Phones have no hover, so each object makes its move once when it scrolls
+ * into view (scripts/objects.ts).
+ */
+import tapeCase from "@assets/objects/tape-case.webp";
+import tapeBlade from "@assets/objects/tape-blade.webp";
+import printSheet from "@assets/objects/print-sheet.webp";
+import printRoll from "@assets/objects/print-roll.webp";
+import drawerCase from "@assets/objects/drawer-case.webp";
+import drawerFront from "@assets/objects/drawer-front.webp";
+import tileDry from "@assets/objects/tile-dry.webp";
+import tileWet from "@assets/objects/tile-wet.webp";
+import doorFrame from "@assets/objects/door-frame.webp";
+import doorLeaf from "@assets/objects/door-leaf.webp";
+import switchOff from "@assets/objects/switch-off.webp";
+import switchOn from "@assets/objects/switch-on.webp";
+
+interface Props {
+  kind: "tape" | "print" | "drawer" | "tile" | "door" | "switch";
+  href: string;
+  label: string;
+  class?: string;
+  /** Set on buttons in the first screen. The rest load as they come near. */
+  eager?: boolean;
+  [data: `data-${string}`]: string | undefined;
+}
+
+const { kind, href, label, class: className, eager = false, ...rest } = Astro.props;
+
+// back: stays put behind the label. move: carries the label. front: stays put on top.
+const parts = {
+  tape: { width: 340, height: 95, back: null, move: tapeBlade, front: tapeCase },
+  print: { width: 280, height: 80, back: printSheet, move: null, front: printRoll },
+  drawer: { width: 270, height: 90, back: drawerCase, move: drawerFront, front: null },
+  tile: { width: 270, height: 85, back: tileDry, move: null, front: tileWet },
+  door: { width: 270, height: 90, back: doorFrame, move: doorLeaf, front: null },
+  switch: { width: 280, height: 90, back: switchOff, move: null, front: switchOn },
+}[kind];
+const { width, height, back, move, front } = parts;
+---
+
+<a href={href} class:list={["obj", `obj-${kind}`, className]} style={`--w:${width}px;aspect-ratio:${width}/${height}`} data-object {...rest}>
+  <span class="obj-body">
+    {back && <img class="obj-back" src={back.src} alt="" {width} {height} loading={eager ? "eager" : "lazy"} decoding="async" />}
+    <span class="obj-clip">
+      <span class="obj-move">
+        {move && <img src={move.src} alt="" {width} {height} loading={eager ? "eager" : "lazy"} decoding="async" />}
+        {move && <span class="obj-label">{label}</span>}
+      </span>
+    </span>
+    {front && <img class="obj-front" src={front.src} alt="" {width} {height} loading={eager ? "eager" : "lazy"} decoding="async" />}
+    {!move && <span class="obj-label">{label}</span>}
+  </span>
+</a>
+
+<style>
+  .obj {
+    position: relative;
+    display: block;
+    flex: none;
+    width: min(100%, var(--w));
+    border-radius: 14px;
+    container-type: inline-size;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .obj:focus-visible { outline-offset: 3px; border-radius: 14px; }
+
+  .obj-body { position: absolute; inset: 0; filter: drop-shadow(0 1px 1px rgba(40, 16, 4, 0.45)) drop-shadow(0 9px 8px rgba(74, 32, 10, 0.38)); transition: transform 260ms var(--ease-settle); }
+  .obj img, .obj-clip, .obj-move { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  .obj-move, .obj-front, .obj-back { transition: transform 620ms var(--ease-settle), opacity 620ms var(--ease-hover), clip-path 620ms var(--ease-settle); }
+
+  .obj-label {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    font-family: theme("fontFamily.display");
+    font-size: 6.7cqw;
+    font-weight: 650;
+    letter-spacing: -0.012em;
+    line-height: 1;
+    white-space: nowrap;
+    color: #fff6e6;
+    text-shadow: 0 1px 1px rgba(20, 6, 0, 0.55);
+  }
+
+  /* Tape measure: the blade pays out, and snaps back when pressed. */
+  .obj-tape .obj-clip { clip-path: inset(-20% -5% -20% 27%); }
+  .obj-tape .obj-move { transform: translateX(-6%); }
+  .obj-tape .obj-label { inset: 38% 7% 13% 37%; font-size: 5.8cqw; color: #1b1208; text-shadow: 0 1px 0 rgba(255, 226, 160, 0.6); }
+  .obj-tape:is(:hover, :focus-visible, .is-moving) .obj-move { transform: none; }
+  .obj-tape:active .obj-move { transform: translateX(-9%); transition-duration: 110ms; }
+
+  /* Blueprint: the roll travels right and the drawing comes with it. */
+  .obj-print .obj-back { clip-path: inset(0 18% 0 0); }
+  .obj-print .obj-front { transform: translateX(-13%); }
+  .obj-print .obj-label { inset: 10% 33% 10% 12%; font-size: 6.4cqw; text-shadow: 0 1px 2px rgba(4, 18, 44, 0.8); }
+  .obj-print:is(:hover, :focus-visible, .is-moving) .obj-back { clip-path: inset(0 5% 0 0); }
+  .obj-print:is(:hover, :focus-visible, .is-moving) .obj-front { transform: none; }
+  .obj-print:active .obj-front { transform: translateX(-3%); transition-duration: 110ms; }
+
+  /* Drawer: slides toward you and shows what is in it. */
+  .obj-drawer .obj-move { filter: drop-shadow(0 2px 2px rgba(20, 8, 0, 0.5)); }
+  .obj-drawer .obj-label { inset: 24% 24% 24% 10%; }
+  .obj-drawer:is(:hover, :focus-visible, .is-moving) .obj-move { transform: translateY(13%); }
+  .obj-drawer:active .obj-move { transform: translateY(3%); transition-duration: 110ms; }
+
+  /* Tile: water beads on the glaze. */
+  .obj-tile .obj-front { opacity: 0; transition-duration: 1100ms; }
+  .obj-tile .obj-label { inset: 10% 14%; }
+  .obj-tile:is(:hover, :focus-visible, .is-moving) .obj-front { opacity: 1; }
+
+  /* Garage door: lifts on its track, behind the header of the frame. */
+  .obj-door .obj-clip { clip-path: inset(17.8% 6.3% 12.3% 6.3%); }
+  .obj-door .obj-label { inset: 40.5% 12% 36% 12%; font-size: 6.5cqw; color: #14263a; text-shadow: 0 1px 0 rgba(255, 252, 244, 0.7); }
+  .obj-door .obj-move { transition-duration: 900ms; }
+  .obj-door:is(:hover, :focus-visible, .is-moving) .obj-move { transform: translateY(-19%); }
+  .obj-door:active .obj-move { transform: translateY(-4%); transition-duration: 160ms; }
+
+  /* Light switch: a clean flip, then the plate warms up. */
+  .obj-switch .obj-front { opacity: 0; transition-duration: 60ms; }
+  .obj-switch .obj-label { inset: 14% 10% 14% 28%; font-size: 6.3cqw; color: #2a1604; text-shadow: 0 1px 0 rgba(255, 236, 200, 0.75); }
+  .obj-switch .obj-body { transition: transform 260ms var(--ease-settle), filter 700ms var(--ease-hover); }
+  .obj-switch:is(:hover, :focus-visible, .is-moving) .obj-front { opacity: 1; }
+  .obj-switch:is(:hover, :focus-visible, .is-moving) .obj-body { filter: drop-shadow(0 1px 1px rgba(40, 16, 4, 0.45)) drop-shadow(0 0 22px rgba(255, 178, 84, 0.65)) brightness(1.05); }
+
+  .obj:active .obj-body { transform: translateY(1.5px) scale(0.988); transition-duration: 90ms; }
+</style>
+
+<script>
+  import { initObjects } from "../scripts/objects";
+  initObjects();
+</script>

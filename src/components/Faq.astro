@@ -8,30 +8,30 @@
  */
 import { faq, hero } from "../data/content";
 import Icon from "@components/Icon.astro";
+import ObjectButton from "@components/ObjectButton.astro";
 ---
 
-<section id="faq" class="bg-sand-200 py-section lg:py-section-lg">
+<section id="faq" class="ground py-section lg:py-section-lg">
   <div class="mx-auto max-w-content px-5 sm:px-8">
     <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
       <div class="lg:col-span-4">
         <div data-reveal>
-          <p class="eyebrow">{faq.eyebrow}</p>
-          <h2 class="t-h2 mt-5">{faq.title}</h2>
+          <h2 class="t-h2">{faq.title}</h2>
           <p class="mt-5 text-small text-ink-600">
             Anything not answered here, put it in the form and we will answer it straight.
           </p>
-          <a href={hero.primaryCta.href} class="btn btn-primary mt-7 w-full sm:w-auto">{hero.primaryCta.label}</a>
+          <ObjectButton kind="tape" href={hero.primaryCta.href} label={hero.primaryCta.label} class="mt-7" />
         </div>
       </div>
 
       <div class="lg:col-span-8">
-        <ul class="border-t border-line">
+        <ul class="space-y-3">
           {faq.items.map((item, i) => (
-            <li class="border-b border-line" data-reveal style={`transition-delay:${i * 40}ms`}>
+            <li class="card px-5 sm:px-6" data-reveal style={`transition-delay:${i * 40}ms`}>
               <details class="faq-item group">
                 <summary class="flex items-start justify-between gap-6 py-5 text-left">
                   <span class="t-h3 transition-colors group-hover:text-ember-700">{item.q}</span>
-                  <span class="faq-icon mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line-strong text-ember-700" aria-hidden="true">
+                  <span class="faq-icon mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full faq-dial" aria-hidden="true">
                     <Icon name="plus" class="h-3.5 w-3.5" />
                   </span>
                 </summary>
@@ -44,3 +44,7 @@ import Icon from "@components/Icon.astro";
     </div>
   </div>
 </section>
+
+<style>
+  .faq-dial { background: linear-gradient(#1f456b, #0f2a44); color: #ffe6bf; box-shadow: inset 0 1px 0 rgba(190, 215, 240, 0.4), 0 2px 4px rgba(74, 32, 10, 0.45); }
+</style>

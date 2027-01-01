@@ -12,24 +12,22 @@
 import { reviews } from "../data/content";
 ---
 
-<section id="reviews" class="bg-sand-200 py-section lg:py-section-lg">
+<section id="reviews" class="ground py-section lg:py-section-lg">
   <div class="mx-auto max-w-content px-5 sm:px-8">
     <div class="max-w-2xl" data-reveal>
-      <p class="eyebrow">{reviews.eyebrow}</p>
-      <h2 class="t-h2 mt-5">{reviews.title}</h2>
-      <p class="mt-5 rounded-card border border-line bg-sand-50 px-5 py-4 text-small text-ink-600">
+      <h2 class="t-h2">{reviews.title}</h2>
+      <p class="mt-5 max-w-[60ch] text-body text-ink-600">
         {reviews.disclaimer}
       </p>
     </div>
 
-    <ul class="mt-10 grid gap-5 sm:grid-cols-2" data-stagger>
+    <!-- Phones swipe through the reviews; wider screens see all four. -->
+    <ul class="reviews mt-8" data-stagger tabindex="0" aria-label="Sample reviews">
       {reviews.items.map((item, i) => (
-        <li class="card relative p-7" data-reveal data-reveal-delay={i * 70}>
-          <span class="absolute right-5 top-5 text-label font-semibold uppercase tracking-[0.13em] text-ink-500">
-            Sample
-          </span>
-          <p class="t-body pr-16 text-small">{item.body}</p>
-          <p class="mt-5 border-t border-line pt-4 text-small font-semibold text-ink-800">
+        <li class="card p-6 sm:p-7" data-reveal data-reveal-delay={i * 70}>
+          <p class="mb-3 text-small font-semibold text-ink-500">Sample review</p>
+          <p class="review-body">{item.body}</p>
+          <p class="mt-6 text-small font-semibold text-ink-800">
             {item.name}
             <span class="font-normal text-ink-500"> · {item.city} · {item.project}</span>
           </p>
@@ -38,3 +36,24 @@ import { reviews } from "../data/content";
     </ul>
   </div>
 </section>
+
+<style>
+  .review-body { font-family: theme("fontFamily.display"); font-size: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem); font-weight: 500; letter-spacing: -0.012em; line-height: 1.4; color: theme("colors.ink.900"); }
+
+  .reviews {
+    display: flex;
+    gap: 1rem;
+    margin-inline: -1.25rem;
+    padding: 0.25rem 1.25rem 3rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.25rem;
+    scrollbar-width: none;
+  }
+  .reviews::-webkit-scrollbar { display: none; }
+  .reviews > li { flex: 0 0 86%; scroll-snap-align: start; }
+
+  @media (min-width: 640px) {
+    .reviews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-inline: 0; padding: 0; overflow: visible; }
+  }
+</style>

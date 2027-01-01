@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="rv-mark-title">
-  <title id="rv-mark-title">Ridgeview Remodeling mark</title>
-  <path fill="#0B1F33" d="M2 31 L32 10 L62 31 L62 42 L32 21 L2 42 Z"/>
-  <path fill="#0B1F33" d="M29.5 25 H34.5 V38 H29.5 Z"/>
-  <path fill="#C2410C" d="M12 56 L32 42 L52 56 L52 62 L32 48 L12 62 Z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="n" x2="0" y2="1"><stop stop-color="#1f456b"/><stop offset="1" stop-color="#0b1f33"/></linearGradient></defs><rect x="1.5" y="1.5" width="61" height="61" rx="16" fill="url(#n)" stroke="#d29c4c" stroke-width="3"/><path fill="#f6e3c2" d="M12 28 32 14l20 14v8L32 22 12 36z"/><path fill="#c9501f" d="M17 45 32 34l15 11v7L32 41 17 52z"/></svg>

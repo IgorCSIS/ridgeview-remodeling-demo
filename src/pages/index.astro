@@ -7,26 +7,20 @@
  *
  *   Hero         what do they do, and near me
  *   TrustStrip   can I work with them (proof while the claim is still up)
- *   Services     do they do my kind of job
- *   Projects     have they built anything (remodeling is bought with eyes)
+ *   Rooms        do they do my kind of job, what does it look like, what does it cost
  *   Reviews      words validate the pictures, so they sit together
  *   Process      what happens if I raise my hand
- *   Costs        the question every other contractor site ducks
  *   Estimator    a live ballpark from type, finish, and size
- *   ServiceArea  a qualification gate, one scroll before typing
- *   QuoteForm    the only conversion action on the site
+ *   QuoteForm    the only conversion action on the site, with the service area
  *   Faq          catches whoever scrolled past with one question left
  */
 import Layout from "@layouts/Layout.astro";
 import Hero from "@components/Hero.astro";
 import TrustStrip from "@components/TrustStrip.astro";
-import Services from "@components/Services.astro";
-import Projects from "@components/Projects.astro";
+import Rooms from "@components/Rooms.astro";
 import Reviews from "@components/Reviews.astro";
 import Process from "@components/Process.astro";
-import Costs from "@components/Costs.astro";
 import Estimator from "@components/Estimator.astro";
-import ServiceArea from "@components/ServiceArea.astro";
 import QuoteForm from "@components/QuoteForm.astro";
 import Faq from "@components/Faq.astro";
 ---
@@ -34,13 +28,10 @@ import Faq from "@components/Faq.astro";
 <Layout>
   <Hero />
   <TrustStrip />
-  <Services />
-  <Projects />
+  <Rooms />
   <Reviews />
   <Process />
-  <Costs />
   <Estimator />
-  <ServiceArea />
   <QuoteForm />
   <Faq />
 </Layout>

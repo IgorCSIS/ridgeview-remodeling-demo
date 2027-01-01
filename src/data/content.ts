@@ -9,7 +9,7 @@
  * fictional and the site is a portfolio sample:
  *
  *   1. Nothing here claims verified client work. The reviews carry a
- *      disclaimer, the gallery says the projects are demonstrations, and the
+ *      disclaimer, the rooms section says the projects are demonstrations, and the
  *      footer names the site as a demo built by Igor Lima.
  *   2. The cost and timeline ranges in the FAQ are typical East County
  *      figures, presented as ranges with the written quote named as the
@@ -48,19 +48,28 @@ export const meta = {
 
 export const nav = [
   { label: "Services", href: "#services" },
-  { label: "Process", href: "#process" },
-  { label: "Projects", href: "#projects" },
-  { label: "Estimate", href: "#estimate" },
   { label: "Reviews", href: "#reviews" },
+  { label: "Process", href: "#process" },
+  { label: "Estimate", href: "#estimate" },
   { label: "FAQ", href: "#faq" },
 ] as const;
 
 export const hero = {
   eyebrow: "East County San Diego",
   headline: "Remodels that finish on schedule and on budget",
-  sub: "Ridgeview Remodeling handles kitchens, bathrooms, ADUs, and whole-home projects across East County San Diego. You get a written scope, a fixed price, and a start date we keep. One crew, one point of contact, until it is done.",
+  sub: "Kitchens, bathrooms, ADUs, and whole homes. You get a written scope, a fixed price, a start date we keep, and one crew until it is done.",
   primaryCta: { label: "Get my free quote", href: "#quote" },
   secondaryCta: { label: "See our projects", href: "#projects" },
+  daylight: {
+    label: "Time of day",
+    alt: "A model home with an upper studio, a terracotta wall, olive trees, and a pool, shown from dawn to dusk.",
+    stops: [
+      { id: "dawn", name: "Dawn" },
+      { id: "noon", name: "Noon" },
+      { id: "golden", name: "Golden hour" },
+      { id: "dusk", name: "Dusk" },
+    ],
+  },
 } as const;
 
 export const trustStrip = [
@@ -70,68 +79,66 @@ export const trustStrip = [
   "Fixed-price quotes",
 ] as const;
 
-export const services = {
+export const rooms = {
   eyebrow: "What we build",
   title: "Four things, done properly",
+  // States plainly that these are demonstrations. The brand is fictional and
+  // the pictures are rendered models, not photographs of real jobs.
   intro:
-    "We do not subcontract the whole job out and hope it goes well. The crew that starts your project is the crew that finishes it.",
+    "The crew that starts your project is the crew that finishes it. Drag each picture to see the room before and after. These are demonstration models, not client photos.",
+  // These are typical East County ranges for the demo brand. A real
+  // contractor adopting this site must replace them with their own numbers.
   items: [
     {
-      icon: "kitchen",
+      art: "kitchen",
+      button: "drawer",
+      estimate: "kitchen",
       name: "Kitchen remodels",
-      body: "We take kitchens down to the studs and put them back better. Cabinets, counters, plumbing, electrical, and finish work handled by one crew on one schedule.",
-      bullets: [
-        "Cabinet and countertop installation",
-        "Wall removal and new lighting",
-        "Plumbing, gas, and electrical updates",
-      ],
+      body: "We take kitchens down to the studs and put them back better. Cabinets, counters, plumbing, electrical, and finish work, handled by one crew on one schedule.",
+      prices: [{ range: "$45,000 to $110,000", note: "" }],
+      shown: "Open-wall kitchen, El Cajon. Load-bearing wall out, island in, all new electrical. Nine weeks.",
+      cta: "Price a kitchen",
+      beforeAlt: "Before: a closed-in kitchen with oak cabinets, a checkered floor, and a wall between the kitchen and the table.",
+      afterAlt: "After: the wall is gone, with navy cabinets, a stone island with three stools, open shelves, and an oak floor.",
     },
     {
-      icon: "bathroom",
+      art: "bath",
+      button: "tile",
+      estimate: "bathroom",
       name: "Bathroom remodels",
-      body: "Full bathroom rebuilds, from tile and waterproofing to vanities and glass. Most of our bathrooms are done in three to five weeks, not three to five months.",
-      bullets: [
-        "Shower pans and waterproofing",
-        "Tile, vanities, and glass",
-        "Layout changes and new venting",
-      ],
+      body: "Full rebuilds, from waterproofing and tile to vanities and glass. Most of our bathrooms are done in three to five weeks, not three to five months.",
+      prices: [{ range: "$25,000 to $60,000", note: "" }],
+      shown: "Hall bath rebuild, La Mesa. Taken to the studs, new waterproofing, curbless shower, new venting. Four weeks.",
+      cta: "Price a bathroom",
+      beforeAlt: "Before: a bathroom with pink tile, a tub behind a curtain, and a small oak vanity.",
+      afterAlt: "After: a walk-in shower in terracotta tile behind clear glass, and a floating double vanity with round mirrors.",
     },
     {
-      icon: "adu",
+      art: "garage",
+      button: "door",
+      estimate: "adu",
       name: "ADUs and garage conversions",
-      body: "Detached and attached ADUs, plus garage conversions. We handle the plans, the city submittals, and the build, so you are not chasing permits on your own.",
-      bullets: [
-        "Plans and city submittals",
-        "Detached builds and garage conversions",
-        "Utility runs, kitchenette, and full bath",
+      body: "Detached, attached, or in the garage you already have. We handle the plans, the city submittals, and the build, so you are not chasing permits on your own.",
+      prices: [
+        { range: "From $150,000", note: "garage conversion" },
+        { range: "From $250,000", note: "detached" },
       ],
-    },
-    {
-      icon: "wholehome",
-      name: "Whole-home remodels",
-      body: "Bigger projects with a real plan. We phase the work so your house stays livable where possible, and we tell you upfront when it will not be.",
-      bullets: [
-        "Floor plan and structural changes",
-        "Rewiring, repiping, and HVAC",
-        "Floors, kitchen, and baths in one pass",
-      ],
+      shown: "Garage to ADU, Santee. 480 square feet with a kitchenette, full bath, and its own entry.",
+      cta: "Price an ADU",
+      beforeAlt: "Before: a garage with open studs, storage shelves, a workbench, and a bicycle.",
+      afterAlt: "After: a small home with a kitchenette, a sofa, a bed, and glass doors where the garage door was.",
     },
   ],
 } as const;
 
+export const wholeHome = {
+  name: "Whole-home remodels",
+  body: "Bigger projects with a real plan. We phase the work so your house stays livable where possible, and we tell you upfront when it will not be.",
+  shown: "For example, a 1970s ranch in Rancho San Diego: floors, kitchen, two baths, and full rewiring, phased over five months.",
+  cta: "Price a whole home",
+} as const;
+
 export const costs = {
-  eyebrow: "Money",
-  title: "What projects like yours cost",
-  intro:
-    "Most contractor sites will not put a number anywhere. Here are honest ranges for East County so you can tell early whether this is worth a conversation.",
-  // These are typical East County ranges for the demo brand. A real
-  // contractor adopting this site must replace them with their own numbers.
-  bands: [
-    { name: "Bathroom remodel", range: "$25,000 to $60,000", note: "Full rebuild, taken to the studs." },
-    { name: "Kitchen remodel", range: "$45,000 to $110,000", note: "Cabinets, counters, and new electrical." },
-    { name: "Garage conversion ADU", range: "From $150,000", note: "Kitchenette, full bath, separate entry." },
-    { name: "Detached ADU", range: "From $250,000", note: "New pad, utilities, and full build." },
-  ],
   moversTitle: "What moves the number",
   movers: [
     "Moving plumbing or gas lines rather than reusing what is there",
@@ -140,20 +147,18 @@ export const costs = {
     "Permits and any structural engineering the city asks for",
     "What we find once the walls are open, which we price in writing before touching it",
   ],
-  footnote:
-    "Ranges, not quotes. Your written quote gives the real number line by line, before you sign anything.",
 } as const;
 
 export const estimator = {
   eyebrow: "Ballpark",
   title: "See a range before you write",
   intro:
-    "Pick the project, the finish, and a rough size. The range updates as you go. It is a planning number for East County, not a quote. The written quote is still the real figure.",
+    "Most contractor sites will not put a number anywhere. Pick the project, the finish, and a rough size, and get an honest planning range.",
   types: [
-    { id: "kitchen", label: "Kitchen" },
-    { id: "bathroom", label: "Bathroom" },
-    { id: "adu", label: "ADU" },
-    { id: "wholehome", label: "Whole Home" },
+    { id: "kitchen", label: "Kitchen", picture: "rooms/kitchen-after-800.webp" },
+    { id: "bathroom", label: "Bathroom", picture: "rooms/bath-after-800.webp" },
+    { id: "adu", label: "ADU", picture: "rooms/garage-after-800.webp" },
+    { id: "wholehome", label: "Whole home", picture: "hero/house-golden.webp" },
   ],
   finishes: [
     { id: "essential", label: "Essential", note: "Solid materials, clean work, no specialty upgrades." },
@@ -166,9 +171,8 @@ export const estimator = {
 } as const;
 
 export const serviceArea = {
-  eyebrow: "Where we work",
-  title: "We work across East County San Diego",
-  body: "That means El Cajon, La Mesa, Santee, Alpine, and Rancho San Diego. Our crews live here, so we know the local inspectors, the permit desks, and the older housing stock.",
+  title: "Where we work",
+  body: "Our crews live here, so we know the local inspectors, the permit desks, and the older housing stock.",
 } as const;
 
 export const process = {
@@ -197,53 +201,6 @@ export const process = {
       name: "Build",
       body: "One crew, one lead, one schedule posted in your house. You get a written update every Friday, including anything that slipped and why.",
       deliverable: "A weekly written update and a phone number a person actually answers.",
-    },
-  ],
-} as const;
-
-export const projects = {
-  eyebrow: "Selected work",
-  title: "Recent work across East County",
-  // States plainly that these are demonstrations. The brand is fictional and
-  // the tiles are drawn illustrations, not photographs of real jobs.
-  intro:
-    "A sample of the kinds of projects we take on across East County. These are demonstration projects built for this portfolio site, not verified client work.",
-  items: [
-    {
-      art: "kitchen",
-      name: "Open-wall kitchen",
-      city: "El Cajon",
-      detail: "Removed a load-bearing wall, added an island, and updated all kitchen electrical. Nine weeks.",
-    },
-    {
-      art: "bath",
-      name: "Hall bath rebuild",
-      city: "La Mesa",
-      detail: "Taken to the studs, new waterproofing, curbless shower, and new venting. Four weeks.",
-    },
-    {
-      art: "adu",
-      name: "Garage to ADU",
-      city: "Santee",
-      detail: "480 square foot conversion with kitchenette, full bath, and a separate entry off the driveway.",
-    },
-    {
-      art: "living",
-      name: "Detached ADU",
-      city: "Alpine",
-      detail: "Two bedrooms, 750 square feet, on a sloped lot with a new pad and a 90 foot utility run.",
-    },
-    {
-      art: "elevation",
-      name: "Whole-home refresh",
-      city: "Rancho San Diego",
-      detail: "1970s ranch. New floors, kitchen, two baths, and full rewiring, phased over five months.",
-    },
-    {
-      art: "detail",
-      name: "Primary bath and closet",
-      city: "El Cajon",
-      detail: "Took six feet from an unused closet for a double vanity and a walk-in shower. Five weeks.",
     },
   ],
 } as const;
@@ -378,7 +335,7 @@ export const faq = {
   items: [
     {
       q: "What does a remodel actually cost?",
-      a: "It depends on size and finish level, so here are honest ranges for East County. Bathrooms usually run $25,000 to $60,000. Kitchens run $45,000 to $110,000. ADUs start around $250,000. Your quote gives the real number, line by line, before you sign anything.",
+      a: "It depends on size and finish level, so here are honest ranges for East County. Bathrooms usually run $25,000 to $60,000. Kitchens run $45,000 to $110,000. Garage conversions start around $150,000 and detached ADUs around $250,000. Your quote gives the real number, line by line, before you sign anything.",
     },
     {
       q: "How long will it take?",

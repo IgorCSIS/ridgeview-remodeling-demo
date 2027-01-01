@@ -19,11 +19,13 @@ export default {
           800: "#0B1F33", // body text on light, primary dark surface
           700: "#163049", // raised surface inside dark bands
           600: "#2C4A66", // hairline on navy, lead paragraph on light
-          500: "#456384", // muted text on light (5.83:1 on sand-100)
+          500: "#36516E", // muted text on light (5.4:1 on the ground color)
         },
+        // The renders stand on this exact color, so the page uses it too.
+        ground: { DEFAULT: "#E2D0BE", light: "#EBDFCF" },
         sand: {
           50: "#FFFDFA", // form fields, elevated cards
-          100: "#FAF7F2", // page background
+          100: "#FAF7F2", // text on navy
           200: "#F2ECE2", // recessed panels
           300: "#E4DBCC", // decorative hairlines only, never a control boundary
           400: "#C9BCA6", // muted text ON navy (8.92:1 on ink-800)
@@ -56,7 +58,7 @@ export default {
       // Fluid from a 380px viewport to 1440px, then locked.
       fontSize: {
         display: ["clamp(2.5rem,1.693rem + 3.396vw,4.75rem)", { lineHeight: "1.04", letterSpacing: "-0.021em" }],
-        h2: ["clamp(1.875rem,1.516rem + 1.509vw,2.875rem)", { lineHeight: "1.12", letterSpacing: "-0.017em" }],
+        h2: ["clamp(2.375rem,1.6rem + 2.7vw,3.75rem)", { lineHeight: "1.02", letterSpacing: "-0.032em" }],
         h3: ["clamp(1.375rem,1.241rem + 0.566vw,1.75rem)", { lineHeight: "1.26", letterSpacing: "-0.010em" }],
         lead: ["clamp(1.125rem,1.035rem + 0.377vw,1.375rem)", { lineHeight: "1.55", letterSpacing: "-0.005em" }],
         body: ["clamp(1rem,0.955rem + 0.189vw,1.125rem)", { lineHeight: "1.65", letterSpacing: "0em" }],
@@ -86,7 +88,7 @@ export default {
       },
       transitionDuration: { 140: "140ms", 320: "320ms", 420: "420ms", 560: "560ms", 640: "640ms" },
 
-      spacing: { section: "4.5rem", "section-lg": "7rem" },
+      spacing: { section: "3.5rem", "section-lg": "7rem" },
       maxWidth: { content: "72rem" },
     },
   },

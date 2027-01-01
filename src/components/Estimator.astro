@@ -2,28 +2,28 @@
 /**
  * Ballpark remodel estimator.
  *
- * Sits after the published cost bands so a visitor can move from the
- * posted ranges to a number that matches their project, finish, and size.
+ * The rooms above publish the wide ranges and link here with the project
+ * already picked, so a visitor can narrow it by finish and size.
  * The result is a planning range. The quote form is still the conversion
  * action, and the send button only prefills that form.
  */
-import { estimator } from "../data/content";
+import { estimator, costs } from "../data/content";
 import Icon from "@components/Icon.astro";
+import { withBase } from "../lib/paths";
 ---
 
-<section id="estimate" class="bg-sand-200 py-section lg:py-section-lg">
+<section id="estimate" class="ground py-section lg:py-section-lg">
   <div class="mx-auto max-w-content px-5 sm:px-8">
     <div class="max-w-2xl" data-reveal>
-      <p class="eyebrow">{estimator.eyebrow}</p>
-      <h2 class="t-h2 mt-5">{estimator.title}</h2>
+      <h2 class="t-h2">{estimator.title}</h2>
       <p class="t-lead mt-5">{estimator.intro}</p>
     </div>
 
-    <div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12" data-estimator>
-      <div class="card min-w-0 p-6 sm:p-8 lg:col-span-7" data-reveal>
+    <div class="mt-8 grid grid-cols-1 lg:mt-12 gap-6 lg:grid-cols-12 lg:items-start" data-estimator>
+      <div class="card min-w-0 p-5 sm:p-8 lg:col-span-7" data-reveal>
         <fieldset>
-          <legend class="text-label font-semibold uppercase text-ink-500">Project type</legend>
-          <div class="mt-4 grid gap-3 sm:grid-cols-2">
+          <legend class="text-small font-semibold text-ink-500">Project type</legend>
+          <div class="mt-3 grid grid-cols-2 gap-2.5 sm:gap-3">
             {estimator.types.map((item) => (
               <button
                 type="button"
@@ -37,24 +37,25 @@ import Icon from "@components/Icon.astro";
           </div>
         </fieldset>
 
-        <fieldset class="mt-8">
-          <legend class="text-label font-semibold uppercase text-ink-500">Finish tier</legend>
-          <div class="mt-4 grid gap-3">
+        <fieldset class="mt-6 sm:mt-8">
+          <legend class="text-small font-semibold text-ink-500">Finish tier</legend>
+          <div class="mt-3 grid grid-cols-3 gap-2 sm:gap-3">
             {estimator.finishes.map((item) => (
               <button
                 type="button"
-                class="estimate-choice estimate-choice-stack"
+                class="estimate-choice estimate-choice-tier"
                 data-estimate-finish={item.id}
+                data-note={item.note}
                 aria-pressed={item.id === "custom" ? "true" : "false"}
               >
-                <span class="font-semibold">{item.label}</span>
-                <span class="mt-1 block text-small font-normal text-ink-500">{item.note}</span>
+                {item.label}
               </button>
             ))}
           </div>
+          <p class="mt-3 text-small text-ink-600" data-estimate-finish-note>{estimator.finishes[1].note}</p>
         </fieldset>
 
-        <div class="mt-8">
+        <div class="mt-6 sm:mt-8">
           <label class="field-label" for="estimate-scope">Approximate size or scope</label>
           <select id="estimate-scope" class="field" data-estimate-scope>
             <option value="compact">Compact, under 120 sq ft</option>
@@ -62,25 +63,45 @@ import Icon from "@components/Icon.astro";
             <option value="large">Large, over 200 sq ft</option>
           </select>
         </div>
+
+        <details class="faq-item mt-5 sm:mt-7">
+          <summary class="flex min-h-[2.75rem] items-center justify-between gap-4 font-semibold text-ink-800">
+            {costs.moversTitle}
+            <span class="faq-icon text-ember-700" aria-hidden="true"><Icon name="plus" class="h-4 w-4" /></span>
+          </summary>
+          <ul class="space-y-2.5 pb-1 pt-2">
+            {costs.movers.map((m) => (
+              <li class="flex items-start gap-2.5 text-small text-ink-600">
+                <Icon name="check" class="mt-1 h-3.5 w-3.5 shrink-0 text-ember-600" />
+                <span>{m}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
       </div>
 
-      <aside class="card flex min-w-0 flex-col p-6 sm:p-8 lg:col-span-5" data-reveal>
-        <p class="text-label font-semibold uppercase text-ink-500">Live ballpark</p>
-        <p class="mt-4 font-display text-h2 font-semibold text-ember-700" data-estimate-price>
+      <aside class="card flex min-w-0 flex-col p-5 sm:p-8 lg:col-span-5" data-reveal>
+        <div class="estimate-rooms" aria-hidden="true">
+          {estimator.types.map((item, i) => (
+            <img src={withBase(item.picture)} alt="" class:list={["estimate-room", { "is-shown": i === 0 }]} data-estimate-room={item.id} width="800" height="600" loading="lazy" decoding="async" />
+          ))}
+        </div>
+        <p class="text-small font-semibold text-ink-500">Live ballpark</p>
+        <p class="estimate-price" data-estimate-price>
           $75,000 to $100,000
         </p>
         <p class="mt-3 text-small text-ink-600" data-estimate-timeline>8 to 10 weeks</p>
         <p class="mt-4 text-small text-ink-600" data-estimate-note>
           Kitchen remodel, Custom finish, Standard, 120 to 200 sq ft. Planning range for East County, not a quote.
         </p>
-        <button type="button" class="btn btn-primary mt-8 w-full" data-estimate-send>
+        <button type="button" class="btn btn-primary mt-6 w-full" data-estimate-send>
           {estimator.sendLabel}
-          <Icon name="arrow" class="h-4 w-4 shrink-0" />
+          <span class="btn-seat"><Icon name="arrow" class="h-4 w-4" /></span>
         </button>
         <p class="mt-4 text-small text-ink-500">{estimator.footnote}</p>
         <noscript>
           <p class="mt-4 text-small text-ink-600">
-            Scripting is off, so this panel shows the default kitchen range. The cost bands above still list the published East County figures, and the quote form below still works.
+            Scripting is off, so this panel shows the default kitchen range. The rooms above still list the published East County figures, and the quote form below still works.
           </p>
         </noscript>
       </aside>
@@ -89,38 +110,91 @@ import Icon from "@components/Icon.astro";
 </section>
 
 <style>
+  .estimate-price { margin-top: 0.5rem; font-family: theme("fontFamily.display"); font-size: clamp(2rem, 1.5rem + 1.5vw, 2.625rem); font-weight: 650; letter-spacing: -0.03em; line-height: 1.05; color: theme("colors.ink.900"); }
+
+  /* Porcelain keys. The chosen one sits down into the panel with its lamp lit. */
   .estimate-choice {
+    position: relative;
     display: block;
     width: 100%;
-    max-width: 100%;
     min-width: 0;
-    min-height: 3rem;
-    border-radius: 0.75rem;
-    background: theme("colors.sand.50");
-    padding: 0.85rem 1rem;
+    min-height: 3.5rem;
+    border-radius: 0.875rem;
+    background: linear-gradient(#fffdf7, #f0e1cb);
+    padding: 0.85rem 1.125rem;
     text-align: left;
     font-weight: 600;
     color: theme("colors.ink.800");
-    box-shadow: inset 0 0 0 1px theme("colors.line.strong");
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 0 0 1px #8f775c,
+      0 3px 0 #b99f80,
+      0 9px 12px -6px rgba(74, 32, 10, 0.45);
     transition:
-      box-shadow 200ms var(--ease-hover),
-      background-color 200ms var(--ease-hover);
+      transform 260ms var(--ease-settle),
+      box-shadow 260ms var(--ease-settle),
+      background 260ms var(--ease-hover);
   }
 
-  .estimate-choice-stack { font-weight: 500; }
+  .estimate-choice::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 1.125rem;
+    width: 0.5625rem;
+    height: 0.5625rem;
+    margin-top: -0.28rem;
+    border-radius: 50%;
+    background: #c9b395;
+    box-shadow: inset 0 1px 2px rgba(74, 32, 10, 0.6);
+  }
 
+  .estimate-choice-tier { padding: 0.75rem 0.5rem 1.375rem; text-align: center; }
+  .estimate-choice-tier::after { top: auto; right: 50%; bottom: 0.5rem; margin-right: -0.28rem; }
+
+  @media (max-width: 419px) {
+    .estimate-choice-tier { font-size: 0.875rem; padding-inline: 0.25rem; }
+  }
+
+  .estimate-rooms { display: none; }
+
+  @media (min-width: 1024px) {
+    .estimate-rooms {
+      position: relative;
+      display: block;
+      aspect-ratio: 16 / 9;
+      margin: -2rem -2rem 1.75rem;
+      overflow: hidden;
+      border-radius: theme("borderRadius.panel") theme("borderRadius.panel") 0 0;
+    }
+  }
+
+  .estimate-room {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 55%;
+    opacity: 0;
+    transition: opacity 560ms var(--ease-hover);
+  }
+  .estimate-room[data-estimate-room="wholehome"] { object-position: 100% 60%; }
+  .estimate-room.is-shown { opacity: 1; }
+
+  .estimate-choice:active,
   .estimate-choice[aria-pressed="true"] {
-    background: theme("colors.sand.100");
-    box-shadow: inset 0 0 0 2px theme("colors.ember.600");
+    transform: translateY(3px);
+    box-shadow:
+      inset 0 2px 5px rgba(0, 0, 0, 0.5),
+      0 0 0 1px #0b1f33,
+      0 0 0 #b99f80,
+      0 1px 0 1px rgba(255, 250, 240, 0.8);
   }
+  .estimate-choice[aria-pressed="true"] { background: linear-gradient(#10293f, #1c4163); color: #fff6e6; }
+  .estimate-choice[aria-pressed="true"]::after { background: #ffb347; box-shadow: 0 0 9px 2px rgba(255, 170, 64, 0.75), inset 0 0 2px #fff; }
 
   @media (hover: hover) {
-    .estimate-choice:hover {
-      box-shadow: inset 0 0 0 1px theme("colors.ink.600");
-    }
-
-    .estimate-choice[aria-pressed="true"]:hover {
-      box-shadow: inset 0 0 0 2px theme("colors.ember.700");
-    }
+    .estimate-choice[aria-pressed="false"]:hover { background: linear-gradient(#fffefb, #f7ead6); transform: translateY(-1px); }
   }
 </style>

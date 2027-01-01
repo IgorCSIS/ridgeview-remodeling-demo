@@ -29,7 +29,7 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: calc(var(--header-h) + 1.5rem);
-    background-color: theme("colors.sand.100");
+    background-color: theme("colors.ground.DEFAULT");
     color: theme("colors.ink.800");
     font-family: theme("fontFamily.sans");
     -webkit-font-smoothing: antialiased;
@@ -44,9 +44,9 @@
 
   h1, h2, h3 {
     font-family: theme("fontFamily.display");
-    /* Fraunces pinned: WONK and SOFT at 0 take the quirk out and leave a
-       sturdy transitional serif. opsz 144 is the display cut. */
-    font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
+    /* Fraunces pinned: WONK at 0 takes the quirk out, and a little SOFT
+       rounds the serifs so large type feels carved. opsz 144 is the display cut. */
+    font-variation-settings: "opsz" 144, "SOFT" 50, "WONK" 0;
     text-wrap: balance;
   }
 
@@ -91,7 +91,6 @@
       transform: none !important;
     }
 
-    .eyebrow::before { transform: scaleX(1) !important; }
 
     [data-brand-fill],
     [data-draw] { opacity: 1 !important; }
@@ -105,138 +104,141 @@
      Type primitives
      --------------------------------------------------------------- */
   .t-display { @apply font-display text-display font-semibold; }
-  .t-h2 { @apply font-display text-h2 font-semibold; }
-  .t-h3 { @apply font-display text-h3 font-medium; }
+  .t-h2 { @apply font-display text-h2; font-weight: 650; }
+  .t-h3 { @apply font-display text-h3 font-semibold; }
   .t-lead { @apply text-lead text-ink-600; max-width: 44ch; }
   .t-body { @apply text-body; max-width: 68ch; }
   .t-small { @apply text-small; }
 
   /* ---------------------------------------------------------------
-     The dimension line: this system's one ornament.
-
-     An architectural drawing marks a measurement with a thin rule capped by
-     a tick at each end. That gesture appears on section eyebrows and nav
-     links and nowhere else. Three stacked gradients draw the rule and its
-     two ticks; the whole thing scales in from the left when revealed, so
-     the heading settles first and the measurement is struck across after.
-     --------------------------------------------------------------- */
-  .eyebrow {
-    @apply inline-flex items-center gap-3 text-label font-semibold uppercase text-ink-500;
-  }
-
-  .eyebrow::before {
-    content: "";
-    flex: none;
-    width: 44px;
-    height: 7px;
-    background-image:
-      linear-gradient(theme("colors.ember.600"), theme("colors.ember.600")),
-      linear-gradient(theme("colors.ember.600"), theme("colors.ember.600")),
-      linear-gradient(theme("colors.ember.600"), theme("colors.ember.600"));
-    background-repeat: no-repeat;
-    background-size: 100% 1px, 1px 7px, 1px 7px;
-    background-position: left center, left center, right center;
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 560ms var(--ease-draw) 120ms;
-  }
-
-  .on-dark .eyebrow,
-  .band-dark .eyebrow { @apply text-sand-400; }
-
-  .on-dark .eyebrow::before,
-  .band-dark .eyebrow::before {
-    background-image:
-      linear-gradient(theme("colors.ember.500"), theme("colors.ember.500")),
-      linear-gradient(theme("colors.ember.500"), theme("colors.ember.500")),
-      linear-gradient(theme("colors.ember.500"), theme("colors.ember.500"));
-  }
-
-  [data-reveal].is-visible .eyebrow::before,
-  .eyebrow.is-visible::before { transform: scaleX(1); }
-
-  /* ---------------------------------------------------------------
-     Buttons. Every target clears 48px so it is comfortable on a phone.
+     Buttons. Each body is a rendered capsule: glazed terracotta in a brass
+     and navy bezel, or navy enamel with a terracotta edge. border-image
+     keeps the rounded ends true and stretches only the plain middle, so one
+     small file fits every label. The page draws the shadow, which is what
+     tightens when the button is pressed.
      --------------------------------------------------------------- */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full font-sans
-           font-semibold text-body;
-    min-height: 3rem;
-    padding: 0.875rem 1.75rem;
+    --h: 3.5rem;
+    @apply relative isolate inline-flex items-center justify-center rounded-full font-display;
+    gap: 0.75rem;
+    height: var(--h);
+    padding: 0 calc(var(--h) * 0.52) 0.05em;
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    line-height: 1;
     white-space: nowrap;
+    color: #fff8ec;
+    text-shadow: 0 1px 1px rgba(40, 10, 0, 0.45);
+    box-shadow:
+      0 1px 2px rgba(56, 26, 8, 0.4),
+      0 9px 14px -7px rgba(74, 32, 10, 0.55),
+      0 22px 30px -16px rgba(74, 32, 10, 0.5);
     transition:
-      background-color 200ms var(--ease-hover),
-      color 200ms var(--ease-hover),
-      box-shadow 200ms var(--ease-hover),
-      transform 200ms var(--ease-hover);
+      transform 420ms var(--ease-settle),
+      box-shadow 420ms var(--ease-settle);
   }
 
-  .btn-primary {
-    background-color: theme("colors.ember.600");
-    color: #ffffff; /* 5.18:1 on ember-600 */
-    box-shadow: theme("boxShadow.sm");
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 0 solid transparent;
+    border-width: 0 calc(var(--h) * 0.75);
+    border-image: var(--capsule) 0 126 fill;
+    transition: filter 420ms var(--ease-settle);
   }
+
+  /* A soft light that crosses the glaze once when the pointer arrives. */
+  .btn::after {
+    content: "";
+    position: absolute;
+    inset: 9%;
+    inset-inline: calc(var(--h) * 0.09);
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(100deg, transparent 38%, rgba(255, 236, 205, 0.34) 50%, transparent 62%) no-repeat 150% 0 / 260% 100%;
+    pointer-events: none;
+  }
+
+  .btn-primary { --capsule: url("../assets/ui/capsule-terra.webp"); }
+  .btn-secondary { --capsule: url("../assets/ui/capsule-navy.webp"); text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5); }
+  .btn-small { --h: 2.875rem; font-size: 1rem; }
+
+  /* The round seat for the arrow or phone, let into the end of the capsule. */
+  .btn-seat {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: calc(var(--h) * 0.6);
+    height: calc(var(--h) * 0.6);
+    margin-right: calc(var(--h) * -0.32);
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 120%, #1f456b, #0b1f33 70%);
+    box-shadow:
+      inset 0 2px 4px rgba(0, 0, 0, 0.6),
+      0 0 0 1px rgba(236, 186, 110, 0.75),
+      0 1px 0 1px rgba(255, 226, 180, 0.28);
+    color: #ffe6bf;
+  }
+  .btn-seat svg { transition: transform 420ms var(--ease-settle); }
+  .btn-secondary .btn-seat { background: radial-gradient(circle at 50% 120%, #c9562a, #8e2c0c 70%); }
 
   @media (hover: hover) {
-    .btn-primary:hover {
-      background-color: theme("colors.ember.700"); /* 7.41:1 */
-      box-shadow: theme("boxShadow.md");
-      transform: translateY(-1px);
-    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:hover::before { filter: brightness(1.09) saturate(1.04); }
+    .btn:hover::after { background-position: -50% 0; transition: background-position 900ms var(--ease-hover); }
+    .btn:hover .btn-seat svg { transform: translateX(2px); }
   }
 
-  .btn-primary:active { transform: translateY(0); }
-
-  .btn-secondary {
-    background-color: transparent;
-    color: theme("colors.ink.800");
-    box-shadow: inset 0 0 0 1px theme("colors.line.strong");
+  .btn:active {
+    transform: translateY(2px);
+    box-shadow:
+      0 1px 1px rgba(56, 26, 8, 0.5),
+      0 3px 5px -2px rgba(74, 32, 10, 0.6),
+      0 6px 10px -8px rgba(74, 32, 10, 0.5);
+    transition-duration: 90ms;
   }
+  .btn:active::before { filter: brightness(0.93); transition-duration: 90ms; }
+  .btn:focus-visible { border-radius: 999px; outline-offset: 4px; }
 
-  @media (hover: hover) {
-    .btn-secondary:hover {
-      background-color: theme("colors.sand.200");
-      box-shadow: inset 0 0 0 1px theme("colors.ink.600");
-    }
-  }
-
-  .on-dark .btn-secondary,
-  .band-dark .btn-secondary {
-    color: theme("colors.sand.100");
-    box-shadow: inset 0 0 0 1px var(--line-dark-strong);
-  }
-
-  @media (hover: hover) {
-    .on-dark .btn-secondary:hover,
-    .band-dark .btn-secondary:hover {
-      background-color: rgba(250, 247, 242, 0.08);
-      box-shadow: inset 0 0 0 1px theme("colors.sand.100");
-    }
-  }
+  /* The mark: a small enamel badge beside the name set in the house serif. */
+  .brand { @apply inline-flex items-center text-ink-900; gap: 0.75rem; }
+  .brand img { width: 2.875rem; height: 2.875rem; border-radius: 26%; box-shadow: 0 1px 2px rgba(56, 26, 8, 0.4), 0 8px 12px -6px rgba(74, 32, 10, 0.55); }
+  .brand-name { @apply font-display; display: block; font-size: 1.5rem; font-weight: 650; letter-spacing: -0.025em; line-height: 1; font-variation-settings: "opsz" 48, "SOFT" 60, "WONK" 0; }
+  .band-dark .brand { @apply text-sand-50; }
+  .brand-line { display: block; margin-top: 0.3rem; font-size: 0.8125rem; font-weight: 500; line-height: 1; color: theme("colors.ink.600"); }
+  .band-dark .brand-line { color: theme("colors.sand.400"); }
 
   /* ---------------------------------------------------------------
      Surfaces
      --------------------------------------------------------------- */
+  /* One warm light from the upper left, the same sun as the renders: a lit
+     top edge, a shaded lower edge, and a long soft shadow in brown. */
   .card {
-    @apply rounded-card bg-sand-50;
-    box-shadow: theme("boxShadow.xs"), theme("boxShadow.hairline");
-    transition:
-      box-shadow 320ms var(--ease-hover),
-      transform 320ms var(--ease-hover);
-  }
-
-  @media (hover: hover) {
-    .card-hover:hover {
-      box-shadow: theme("boxShadow.md"), theme("boxShadow.hairline");
-      transform: translateY(-2px);
-    }
+    @apply rounded-panel;
+    background: linear-gradient(160deg, #fffaf0, #f7ecdc 70%, #f1e3cf);
+    box-shadow:
+      inset 0 1px 0 #fffdf8,
+      inset 0 -1px 0 rgba(140, 98, 58, 0.22),
+      0 1px 2px rgba(74, 32, 10, 0.18),
+      0 18px 30px -18px rgba(74, 32, 10, 0.42),
+      0 44px 60px -44px rgba(74, 32, 10, 0.4);
   }
 
   .on-dark .card,
   .band-dark .card {
-    background-color: theme("colors.ink.700");
-    box-shadow: theme("boxShadow.onDark");
+    background: linear-gradient(160deg, #1d3f60, #14304b 60%, #102740);
+    box-shadow:
+      inset 0 1px 0 rgba(190, 215, 240, 0.28),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.4),
+      0 24px 36px -20px rgba(0, 0, 0, 0.65);
   }
+
+  /* Sections roll from lit ground to shaded ground instead of changing color
+     at a hard line. */
+  .ground { background: linear-gradient(theme("colors.ground.DEFAULT"), theme("colors.ground.light") 45%, theme("colors.ground.DEFAULT")); }
 
   /* Paper grain. One fixed layer, inline, about 1.2KB, no request. This is
      the highest-return detail for making flat off-white read as paper. */
@@ -255,6 +257,7 @@
      grain in screen mode instead. */
   .band-dark {
     @apply bg-ink-800 text-sand-100;
+    background-image: radial-gradient(75% 46% at 28% 50%, rgba(62, 108, 152, 0.32), transparent);
     position: relative;
     isolation: isolate;
   }
@@ -283,16 +286,18 @@
   .field-help { @apply mt-1.5 block text-small text-ink-500; }
 
   .field {
-    @apply w-full rounded-field bg-sand-50 text-body text-ink-800;
-    min-height: 3rem;
+    @apply w-full text-body text-ink-800;
+    border-radius: 0.75rem;
+    background-color: #fffaf1;
+    min-height: 3.25rem;
     padding: 0.75rem 1rem;
-    box-shadow: inset 0 0 0 1px theme("colors.line.strong");
+    box-shadow: inset 0 0 0 1px #8f775c, inset 0 3px 6px -2px rgba(74, 32, 10, 0.32), 0 1px 0 rgba(255, 250, 240, 0.7);
     transition: box-shadow 140ms var(--ease-hover);
   }
 
   .field::placeholder { color: theme("colors.ink.500"); }
 
-  .field:hover { box-shadow: inset 0 0 0 1px theme("colors.ink.600"); }
+  .field:hover { box-shadow: inset 0 0 0 1px theme("colors.ink.600"), inset 0 3px 6px -2px rgba(74, 32, 10, 0.32), 0 1px 0 rgba(255, 250, 240, 0.7); }
 
   .field:focus {
     outline: 2px solid theme("colors.ink.800");
@@ -361,38 +366,36 @@
   /* ---------------------------------------------------------------
      Nav
      --------------------------------------------------------------- */
-  .site-header {
-    transition:
-      background-color 320ms var(--ease-hover),
-      box-shadow 320ms var(--ease-hover);
-  }
+  .site-header { transition: background-color 420ms var(--ease-hover), box-shadow 420ms var(--ease-hover); }
 
   .site-header.is-scrolled {
-    background-color: rgba(250, 247, 242, 0.92);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 1px 0 var(--line), theme("boxShadow.sm");
+    background-color: rgba(238, 224, 207, 0.86);
+    backdrop-filter: blur(18px) saturate(1.2);
+    box-shadow: 0 1px 0 rgba(255, 250, 240, 0.7) inset, 0 14px 30px -22px rgba(74, 32, 10, 0.7);
   }
 
+  /* On the home page the header floats on the hero's own sky. */
+  body:has(#hero) .site-header { margin-bottom: calc(var(--header-h) * -1); }
+  body:has(#hero.is-night) .site-header:not(.is-scrolled) .brand,
+  body:has(#hero.is-night) .site-header:not(.is-scrolled) .brand-line,
+  body:has(#hero.is-night) .site-header:not(.is-scrolled) .nav-call,
+  body:has(#hero.is-night) .site-header:not(.is-scrolled) .nav-call svg,
+  body:has(#hero.is-night) .site-header:not(.is-scrolled) #menu-toggle { color: theme("colors.sand.50"); }
+
+  .nav-rail { --h: 2.875rem; position: relative; isolation: isolate; height: var(--h); padding: 0 0.4375rem; border-radius: 999px; background-color: #14283c; box-shadow: 0 1px 2px rgba(56, 26, 8, 0.35), 0 12px 18px -11px rgba(74, 32, 10, 0.6); }
+  .nav-rail::before { content: ""; position: absolute; inset: 0; z-index: -1; border: 0 solid transparent; border-width: 0 calc(var(--h) * 0.75); border-image: url("../assets/ui/capsule-navy.webp") 0 126 fill; }
   .nav-link {
-    @apply relative py-2 text-small font-medium text-ink-600;
-    transition: color 200ms var(--ease-hover);
+    display: block;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1rem;
+    color: #f0e6d6;
+    transition: background-color 320ms var(--ease-hover), box-shadow 320ms var(--ease-hover), color 320ms var(--ease-hover);
   }
-
-  .nav-link::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0.25rem;
-    height: 1px;
-    background-color: theme("colors.ember.600");
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 320ms var(--ease-draw);
-  }
-
-  .nav-link:hover { @apply text-ink-800; }
-  .nav-link:hover::after { transform: scaleX(1); }
+  .nav-link:hover { background-color: rgba(255, 230, 191, 0.13); box-shadow: inset 0 1px 0 rgba(255, 240, 215, 0.2); color: #fff8ec; }
+  .nav-rail .nav-link:focus-visible { outline-color: #ffe6bf; outline-offset: -1px; border-radius: 999px; }
 
   /* FAQ disclosure, built on <details> so it works with scripting off. */
   .faq-item summary { cursor: pointer; list-style: none; }

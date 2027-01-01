@@ -1,38 +1,248 @@
 ---
 /**
- * Hero. Dark band, so the first thing on screen has weight.
+ * Hero. One house, one day.
+ *
+ * Four renders of the same house, from the same camera, sit on top of each
+ * other. The slider blends between them, and scrolling into the page brings
+ * on dusk so the lights come up as the visitor reads on. Golden hour is the
+ * resting state and the only image the first paint waits for. The other
+ * three load once the page is idle.
  *
  * No form here. A homeowner will not describe an $80,000 project to a
  * company they have known for four seconds. Hero forms win on small tickets,
  * not on this one, so the hero's only job is the promise plus one button.
  */
 import { hero, business } from "../data/content";
-import Icon from "@components/Icon.astro";
-import backdrop from "@assets/hero-backdrop.svg?raw";
+import ObjectButton from "@components/ObjectButton.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const wide = (id: string) => `${base}hero/house-${id}.webp`;
+const tall = (id: string) => `${base}hero/house-${id}-phone.webp`;
+const resting = hero.daylight.stops.findIndex((stop) => stop.id === "golden");
 ---
 
-<section id="hero" class="band-dark relative overflow-hidden">
-  <div class="pointer-events-none absolute inset-0 text-sand-100 opacity-[0.16]" aria-hidden="true">
-    <span class="block h-full w-full [&>svg]:h-full [&>svg]:w-full [&>svg]:object-cover" set:html={backdrop} />
+<section id="hero" class="hero relative overflow-hidden" data-daylight data-resting={resting}>
+  <div class="hero-stage" role="img" aria-label={hero.daylight.alt}>
+    {
+      hero.daylight.stops.map((stop, i) =>
+        i === resting ? (
+          <picture data-frame={i} style="opacity:1">
+            <source media="(max-width: 1199px)" srcset={tall(stop.id)} width="1080" height="900" />
+            <img src={wide(stop.id)} alt="" width="2400" height="1350" fetchpriority="high" decoding="async" />
+          </picture>
+        ) : (
+          <picture data-frame={i} style="opacity:0">
+            <source media="(max-width: 1199px)" data-srcset={tall(stop.id)} width="1080" height="900" />
+            <img data-src={wide(stop.id)} alt="" width="2400" height="1350" decoding="async" />
+          </picture>
+        ),
+      )
+    }
   </div>
 
-  <div class="relative mx-auto max-w-content px-5 pb-20 pt-16 sm:px-8 sm:pb-28 sm:pt-24">
-    <div class="max-w-2xl">
-      <p class="eyebrow is-visible" data-hero-fade>{hero.eyebrow}</p>
-      <h1 class="t-display mt-6 text-sand-50" data-split>{hero.headline}</h1>
-      <p class="t-lead mt-6 !text-sand-400" data-hero-fade>{hero.sub}</p>
+  <div class="hero-body relative mx-auto max-w-content px-5 sm:px-8">
+    <div class="hero-copy">
+      <p class="hero-place" data-hero-fade>{hero.eyebrow}</p>
+      <h1 class="hero-title mt-4" data-split>{hero.headline}</h1>
+      <p class="hero-sub t-lead mt-6" data-hero-fade>{hero.sub}</p>
 
-      <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center" data-hero-fade>
-        <a href={hero.primaryCta.href} class="btn btn-primary">
-          {hero.primaryCta.label}
-          <Icon name="arrow" class="h-4 w-4" />
-        </a>
-        <a href={hero.secondaryCta.href} class="btn btn-secondary">{hero.secondaryCta.label}</a>
+      <div class="hero-actions mt-7" data-hero-fade>
+        <ObjectButton kind="tape" href={hero.primaryCta.href} label={hero.primaryCta.label} eager />
+        <ObjectButton kind="print" href={hero.secondaryCta.href} label={hero.secondaryCta.label} eager />
       </div>
 
-      <p class="mt-7 text-small text-sand-400" data-hero-fade>
-        Or call <a href={business.phoneHref} class="font-semibold text-sand-100 underline underline-offset-4 hover:text-accentDark">{business.phone}</a>. A person picks up.
+      <p class="hero-call mt-6 text-small" data-hero-fade>
+        Or call <a href={business.phoneHref} class="font-semibold underline underline-offset-4">{business.phone}</a>. A person picks up.
       </p>
     </div>
   </div>
+
+  <div class="hero-dial" data-dial hidden>
+    <label class="hero-dial-label" for="daylight">{hero.daylight.label}</label>
+    <input
+      id="daylight"
+      type="range"
+      min="0"
+      max={hero.daylight.stops.length - 1}
+      step="0.01"
+      value={resting}
+      aria-valuetext={hero.daylight.stops[resting].name}
+    />
+    <div class="hero-dial-stops">
+      {
+        hero.daylight.stops.map((stop, i) => (
+          <button type="button" data-stop={i} aria-pressed={i === resting ? "true" : "false"}>
+            {stop.name}
+          </button>
+        ))
+      }
+    </div>
+  </div>
 </section>
+
+<style>
+  .hero {
+    --hero-ink: theme("colors.ink.900");
+    --hero-soft: theme("colors.ink.700");
+    --hero-line: rgba(11, 31, 51, 0.42);
+    background: #d1bba8;
+    color: var(--hero-ink);
+    transition: color 420ms theme("transitionTimingFunction.hover");
+  }
+
+  .hero.is-night {
+    --hero-ink: theme("colors.sand.50");
+    --hero-soft: theme("colors.sand.300");
+    --hero-line: rgba(250, 247, 242, 0.5);
+    background: theme("colors.ink.800");
+  }
+
+  .hero-stage picture {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero-stage img {
+    display: block;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .hero-title,
+  .hero-call { color: var(--hero-ink); }
+
+  .hero-title {
+    font-family: theme("fontFamily.display");
+    font-size: clamp(2.75rem, 1.7rem + 3.2vw, 4.5rem);
+    font-weight: 650;
+    letter-spacing: -0.034em;
+    line-height: 0.99;
+    text-wrap: balance;
+  }
+
+  /* The line masks clip at the line box, so give descenders their room back. */
+  .hero-title :global(.split-line-mask) { padding-bottom: 0.16em; margin-bottom: -0.16em; }
+
+  .hero .hero-sub { color: var(--hero-soft); }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; }
+  @media (min-width: 1200px) { .hero-actions { flex-direction: column; align-items: flex-start; } }
+  .hero-place { font-size: 1.0625rem; font-weight: 600; color: var(--hero-soft); }
+
+  .hero-title,
+  .hero-sub,
+  .hero-call,
+  .hero-place { transition: color 420ms theme("transitionTimingFunction.hover"); }
+
+  .hero :focus-visible { outline-color: var(--hero-ink); }
+
+  /* Phone and tablet: copy first, then the house, then the dial. */
+  .hero-body { padding-top: calc(var(--header-h) + 2rem); }
+  .hero-stage { position: absolute; inset: auto 0 0; aspect-ratio: 6 / 5; }
+  .hero { padding-bottom: calc(100vw * 5 / 6 - 1.5rem); }
+
+  .hero-stage {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%);
+    mask-image: linear-gradient(to bottom, transparent, #000 22%);
+  }
+
+  .hero-dial {
+    position: absolute;
+    inset: auto 1.25rem 1rem;
+    color: var(--hero-ink);
+  }
+
+  .hero-dial-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .hero-dial input {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 2rem;
+    margin: 0;
+    background: transparent;
+    cursor: grab;
+  }
+
+  .hero-dial input:active { cursor: grabbing; }
+
+  /* A groove cut into the ground, washed with the colors of the day, and the
+     same rendered knob the room pictures use. */
+  .hero-dial { --groove: linear-gradient(90deg, #d9a795, #eef0ea 34%, #e8a04b 67%, #17324d); }
+  .hero-dial input { height: 3rem; }
+  .hero-dial input::-webkit-slider-runnable-track { height: 0.75rem; border-radius: 1rem; background: var(--groove); box-shadow: inset 0 2px 4px rgba(40, 16, 4, 0.55), inset 0 0 0 1px rgba(40, 16, 4, 0.22), 0 1px 0 rgba(255, 246, 230, 0.55); }
+  .hero-dial input::-moz-range-track { height: 0.75rem; border-radius: 1rem; background: var(--groove); box-shadow: inset 0 2px 4px rgba(40, 16, 4, 0.55), inset 0 0 0 1px rgba(40, 16, 4, 0.22), 0 1px 0 rgba(255, 246, 230, 0.55); }
+  .hero-dial input::-webkit-slider-thumb { -webkit-appearance: none; width: 2.75rem; height: 2.75rem; margin-top: -1rem; border: 0; border-radius: 50%; background: url("../assets/ui/knob.webp") center / 100%; box-shadow: 0 2px 3px rgba(40, 16, 4, 0.45), 0 10px 14px -5px rgba(40, 16, 4, 0.6); }
+  .hero-dial input::-moz-range-thumb { width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: url("../assets/ui/knob.webp") center / 100%; box-shadow: 0 2px 3px rgba(40, 16, 4, 0.45), 0 10px 14px -5px rgba(40, 16, 4, 0.6); }
+
+  .hero-dial-stops { display: flex; justify-content: space-between; }
+
+  .hero-dial-stops button {
+    min-height: 2.25rem;
+    padding: 0 0.25rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--hero-soft);
+  }
+
+  .hero-dial-stops button[aria-pressed="true"] { color: var(--hero-ink); font-weight: 600; }
+
+  @media (min-width: 640px) {
+    .hero-copy { max-width: 40rem; }
+    .hero-stage {
+      aspect-ratio: 3 / 2;
+      -webkit-mask-image: linear-gradient(to bottom, transparent, #000 7%);
+      mask-image: linear-gradient(to bottom, transparent, #000 7%);
+    }
+    .hero-stage img { object-position: 50% 90%; }
+    .hero { padding-bottom: calc(100vw * 2 / 3 - 0.25rem); }
+    .hero-dial { inset-inline: 2rem; }
+  }
+
+  @media (min-width: 1200px) {
+    .hero { padding-bottom: 0; }
+    .hero-stage { inset: 0; aspect-ratio: auto; -webkit-mask-image: none; mask-image: none; }
+    .hero-stage img { object-position: 100% 58%; }
+
+    .hero-body {
+      display: flex;
+      align-items: center;
+      min-height: clamp(38rem, calc(100svh - 2.5rem), 58rem);
+      padding-block: calc(var(--header-h) + 1.5rem) 4rem;
+    }
+
+    .hero-copy { max-width: 27rem; }
+    .hero-sub { max-width: 24rem; font-size: 1.125rem; }
+
+    .hero-dial {
+      inset: auto max(2rem, calc((100vw - 72rem) / 2 + 2rem)) 1.5rem auto;
+      width: 26rem;
+    }
+  }
+
+  /* Smaller laptops: ease the house right, clear of the copy. */
+  @media (min-width: 1200px) and (max-width: 1439px) {
+    .hero-stage { right: -8%; }
+  }
+
+  @media (min-width: 1440px) {
+    .hero-copy { max-width: 29rem; }
+  }
+
+  /* Wide screens center the copy, so the house moves out with it. */
+  @media (min-width: 1600px) {
+    .hero-stage { right: -11%; }
+  }
+</style>
+
+<script>
+  import { initDaylight } from "../scripts/daylight";
+  initDaylight();
+</script>

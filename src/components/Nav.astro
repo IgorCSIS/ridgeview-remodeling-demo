@@ -15,7 +15,7 @@
  */
 import { nav, business, demoNotice, hero } from "../data/content";
 import Icon from "@components/Icon.astro";
-import logo from "@assets/logo-lockup.svg?raw";
+import badge from "@assets/ui/badge.webp";
 import { withBase } from "../lib/paths";
 
 interface Props {
@@ -45,8 +45,8 @@ const navItems = cta === "home" ? [] : nav;
 const showCall = cta !== "home";
 ---
 
-<div class="relative z-50 bg-ink-900 text-sand-100">
-  <div class="mx-auto flex max-w-content flex-wrap items-center justify-center gap-x-2 gap-y-1 px-5 py-2 text-center text-small">
+<div class="relative z-50 bg-ink-900 text-sand-100" role="region" aria-label="About this demo">
+  <div class="mx-auto flex max-w-[84rem] flex-wrap items-center justify-center gap-x-2 gap-y-1 px-5 py-2 text-center text-small">
     <span class="font-semibold uppercase tracking-[0.13em] text-accentDark">{demoNotice.short}</span>
     <span class="text-sand-400">{demoNotice.body}</span>
     <a href={demoNotice.linkHref} class="font-medium text-sand-100 underline underline-offset-2 hover:text-accentDark">
@@ -57,28 +57,31 @@ const showCall = cta !== "home";
 
 <header class="site-header sticky top-0 z-40" style="height: var(--header-h)">
   <nav class="mx-auto flex h-full max-w-content items-center justify-between gap-6 px-5 sm:px-8" aria-label="Primary">
-    <a href="#top" class="flex items-center text-ink-800" aria-label={`${business.name}, home`}>
-      <span class="block w-[168px] sm:w-[196px]" data-brand-draw set:html={logo} />
+    <a href="#top" class="brand" aria-label={`${business.name}, home`}>
+      <img src={badge.src} alt="" width="46" height="46" />
+      <span><span class="brand-name">Ridgeview</span> <span class="brand-line">Remodeling</span></span>
     </a>
 
-    <ul class="hidden items-center gap-7 lg:flex">
+    {navItems.length > 0 && (
+    <ul class="nav-rail hidden items-center lg:flex">
       {navItems.map((item) => (
         <li><a href={item.href} class="nav-link" data-nav-link>{item.label}</a></li>
       ))}
     </ul>
+    )}
 
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-4">
       {showCall && (
         <a
           href={business.phoneHref}
-          class="btn btn-secondary !min-h-[2.75rem] !px-4 !py-2 text-small"
+          class="nav-call"
           aria-label={`Call ${business.name} at ${business.phone}`}
         >
           <Icon name="phone" class="h-4 w-4" />
-          <span class="hidden xl:inline">{business.phone}</span>
+          <span class="hidden xl:inline whitespace-nowrap">{business.phone}</span>
         </a>
       )}
-      <a href={primaryCta.href} class="btn btn-primary !min-h-[2.75rem] !px-5 !py-2 text-small hidden sm:inline-flex">
+      <a href={primaryCta.href} class="btn btn-primary btn-small hidden sm:inline-flex">
         {primaryCta.label}
       </a>
       {navItems.length > 0 && (
@@ -100,7 +103,7 @@ const showCall = cta !== "home";
   </nav>
 
   {navItems.length > 0 && (
-  <div id="mobile-menu" class="max-h-0 overflow-hidden border-t border-line bg-sand-100 transition-[max-height] duration-320 ease-out lg:hidden">
+  <div id="mobile-menu" class="max-h-0 overflow-hidden bg-[#efe2d1] transition-[max-height] duration-320 ease-out lg:hidden">
     <ul class="flex flex-col px-5 py-2">
       {nav.map((item) => (
         <li class="border-b border-line/70 last:border-0">
@@ -123,16 +126,20 @@ const showCall = cta !== "home";
 {showCall && (
 <div
   id="mobile-cta"
-  class="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex translate-y-full gap-2 border-t border-line bg-sand-100/95 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur-md transition-transform duration-420 sm:hidden"
+  role="region"
+  aria-label="Quick contact"
+  class="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex translate-y-full gap-2 bg-[#eee0cf]/85 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur-md transition-transform duration-420 sm:hidden"
 >
   <a href={primaryCta.href} class="btn btn-primary flex-1">{primaryCta.label}</a>
-  <a href={business.phoneHref} class="btn btn-secondary !px-4" aria-label={`Call ${business.phone}`}>
+  <a href={business.phoneHref} class="btn btn-secondary w-[5.25rem] flex-none !px-0" aria-label={`Call ${business.phone}`}>
     <Icon name="phone" class="h-5 w-5" />
   </a>
 </div>
 )}
 
 <style>
-  #mobile-cta.is-visible { transform: translateY(0); pointer-events: auto; }
+  .nav-call { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-width: 2.75rem; min-height: 2.75rem; font-size: 0.9375rem; font-weight: 600; color: theme("colors.ink.800"); }
+  .nav-call :global(svg) { color: theme("colors.ember.700"); }
+  #mobile-cta.is-visible { transform: translateY(0); pointer-events: auto; box-shadow: inset 0 1px 0 rgba(255, 250, 240, 0.8), 0 -14px 30px -20px rgba(74, 32, 10, 0.6); }
   @media (prefers-reduced-motion: reduce) { #mobile-cta { transition: none; } }
 </style>

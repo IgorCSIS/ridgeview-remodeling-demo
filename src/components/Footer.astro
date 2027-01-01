@@ -6,7 +6,7 @@
  */
 import { business, footer, nav, hero } from "../data/content";
 import Icon from "@components/Icon.astro";
-import logo from "@assets/logo-lockup.svg?raw";
+import badge from "@assets/ui/badge.webp";
 import { withBase, homeHash } from "../lib/paths";
 
 interface Props {
@@ -43,7 +43,10 @@ const primaryCta =
   <div class="mx-auto max-w-content px-5 py-16 sm:px-8">
     <div class="grid gap-12 md:grid-cols-12">
       <div class="md:col-span-5">
-        <span class="block w-[200px] text-sand-100" set:html={logo} />
+        <span class="brand">
+          <img src={badge.src} alt="" width="46" height="46" loading="lazy" />
+          <span><span class="brand-name">Ridgeview</span> <span class="brand-line">Remodeling</span></span>
+        </span>
         <p class="t-body mt-5 text-small text-sand-400">{footer.blurb}</p>
         <a href={business.phoneHref} class="mt-5 inline-flex items-center gap-2 text-lead font-semibold text-sand-100 hover:text-accentDark">
           <Icon name="phone" class="h-5 w-5" />
@@ -52,7 +55,7 @@ const primaryCta =
       </div>
 
       <nav class="md:col-span-3" aria-label="Footer">
-        <p class="text-label font-semibold uppercase text-sand-400">Sections</p>
+        <p class="text-small font-semibold text-sand-400">Sections</p>
         <ul class="mt-4 space-y-2.5 text-small">
           {sectionLinks.map((item) => (
             <li><a href={item.href} class="text-sand-100 hover:text-accentDark">{item.label}</a></li>
@@ -61,7 +64,7 @@ const primaryCta =
       </nav>
 
       <div class="md:col-span-4">
-        <p class="text-label font-semibold uppercase text-sand-400">Service area</p>
+        <p class="text-small font-semibold text-sand-400">Service area</p>
         <p class="mt-4 text-small text-sand-100">{business.cities.join(" · ")}</p>
         <a href={primaryCta.href} class="btn btn-primary mt-6 w-full sm:w-auto">{primaryCta.label}</a>
       </div>
