@@ -16,7 +16,7 @@ import { hero, business } from "../data/content";
 import ObjectButton from "@components/ObjectButton.astro";
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-const wide = (id: string) => `${base}hero/house-${id}.webp`;
+const wide = (id: string) => `${base}hero/house-${id}-wide.webp`;
 const tall = (id: string) => `${base}hero/house-${id}-phone.webp`;
 const resting = hero.daylight.stops.findIndex((stop) => stop.id === "golden");
 ---
@@ -28,12 +28,12 @@ const resting = hero.daylight.stops.findIndex((stop) => stop.id === "golden");
         i === resting ? (
           <picture data-frame={i} style="opacity:1">
             <source media="(max-width: 1199px)" srcset={tall(stop.id)} width="1080" height="900" />
-            <img src={wide(stop.id)} alt="" width="2400" height="1350" fetchpriority="high" decoding="async" />
+            <img src={wide(stop.id)} alt="" width="3500" height="2000" fetchpriority="high" decoding="async" />
           </picture>
         ) : (
           <picture data-frame={i} style="opacity:0">
             <source media="(max-width: 1199px)" data-srcset={tall(stop.id)} width="1080" height="900" />
-            <img data-src={wide(stop.id)} alt="" width="2400" height="1350" decoding="async" />
+            <img data-src={wide(stop.id)} alt="" width="3500" height="2000" decoding="async" />
           </picture>
         ),
       )
@@ -42,16 +42,16 @@ const resting = hero.daylight.stops.findIndex((stop) => stop.id === "golden");
 
   <div class="hero-body relative mx-auto max-w-content px-5 sm:px-8">
     <div class="hero-copy">
-      <p class="hero-place" data-hero-fade>{hero.eyebrow}</p>
-      <h1 class="hero-title mt-4" data-split>{hero.headline}</h1>
-      <p class="hero-sub t-lead mt-6" data-hero-fade>{hero.sub}</p>
+      <p class="hero-place hero-in">{hero.eyebrow}</p>
+      <h1 class="hero-title mt-4 hero-in">{hero.headline}</h1>
+      <p class="hero-sub t-lead mt-6 hero-in">{hero.sub}</p>
 
-      <div class="hero-actions mt-7" data-hero-fade>
+      <div class="hero-actions mt-7 hero-in">
         <ObjectButton kind="tape" href={hero.primaryCta.href} label={hero.primaryCta.label} eager />
         <ObjectButton kind="print" href={hero.secondaryCta.href} label={hero.secondaryCta.label} eager />
       </div>
 
-      <p class="hero-call mt-6 text-small" data-hero-fade>
+      <p class="hero-call mt-6 text-small hero-in">
         Or call <a href={business.phoneHref} class="font-semibold underline underline-offset-4">{business.phone}</a>. A person picks up.
       </p>
     </div>
@@ -109,6 +109,19 @@ const resting = hero.daylight.stops.findIndex((stop) => stop.id === "golden");
     object-fit: cover;
   }
 
+  /* By day the ground melts into the strip below instead of stopping at a
+     line. At dusk the edge stays crisp, because navy fading to sand is mud. */
+  .hero-stage::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 7rem;
+    background: linear-gradient(to bottom, rgba(233, 220, 203, 0), rgba(233, 220, 203, 0.5) 50%, #e9dccb);
+    transition: opacity 420ms theme("transitionTimingFunction.hover");
+  }
+
+  .hero.is-night .hero-stage::after { opacity: 0; }
+
   .hero-title,
   .hero-call { color: var(--hero-ink); }
 
@@ -121,8 +134,13 @@ const resting = hero.daylight.stops.findIndex((stop) => stop.id === "golden");
     text-wrap: balance;
   }
 
-  /* The line masks clip at the line box, so give descenders their room back. */
-  .hero-title :global(.split-line-mask) { padding-bottom: 0.16em; margin-bottom: -0.16em; }
+  /* The copy is readable from the first frame and settles into place. Plain
+     CSS, so it never waits for the script, and no line is ever cut in half. */
+  @keyframes hero-in { from { opacity: 0.6; transform: translateY(0.75rem); } }
+  .hero-in { animation: hero-in 620ms var(--ease-settle) both; }
+  .hero-sub.hero-in { animation-delay: 60ms; }
+  .hero-actions.hero-in { animation-delay: 110ms; }
+  .hero-call.hero-in { animation-delay: 160ms; }
 
   .hero .hero-sub { color: var(--hero-soft); }
   .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; }
@@ -206,15 +224,42 @@ const resting = hero.daylight.stops.findIndex((stop) => stop.id === "golden");
     .hero-dial { inset-inline: 2rem; }
   }
 
+  /* Desktop: the copy and the house are one group, with the same margin on
+     both sides. --edge (global.css) is that margin and the header uses it too.
+
+     The picture is much wider than the house, so there is clean ground all
+     round it. In the file the house runs from 38.8% to 78.4% of the width and
+     its middle sits 48.5% down. The sums below size the picture by the house,
+     then put the right side of the house on the right margin. */
   @media (min-width: 1200px) {
     .hero { padding-bottom: 0; }
-    .hero-stage { inset: 0; aspect-ratio: auto; -webkit-mask-image: none; mask-image: none; }
-    .hero-stage img { object-position: 100% 58%; }
+
+    .hero-stage {
+      --house: max(min(56%, 87.5rem), 40.7%);
+      --picture: calc(var(--house) / 0.396);
+      inset: 0;
+      aspect-ratio: auto;
+      overflow: hidden;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    .hero-stage img {
+      position: absolute;
+      top: 48.5%;
+      left: calc(100% - var(--edge) - 0.784 * var(--picture));
+      width: var(--picture);
+      max-width: none;
+      height: auto;
+      transform: translateY(-48.5%);
+    }
 
     .hero-body {
       display: flex;
       align-items: center;
-      min-height: clamp(38rem, calc(100svh - 2.5rem), 58rem);
+      max-width: none;
+      min-height: clamp(38rem, calc(100svh - 2.5rem), min(max(58rem, 27vw), 62vw));
+      padding-inline: var(--edge);
       padding-block: calc(var(--header-h) + 1.5rem) 4rem;
     }
 
@@ -222,24 +267,13 @@ const resting = hero.daylight.stops.findIndex((stop) => stop.id === "golden");
     .hero-sub { max-width: 24rem; font-size: 1.125rem; }
 
     .hero-dial {
-      inset: auto max(2rem, calc((100vw - 72rem) / 2 + 2rem)) 1.5rem auto;
+      inset: auto var(--edge) 1.5rem auto;
       width: 26rem;
     }
   }
 
-  /* Smaller laptops: ease the house right, clear of the copy. */
-  @media (min-width: 1200px) and (max-width: 1439px) {
-    .hero-stage { right: -8%; }
-  }
-
   @media (min-width: 1440px) {
     .hero-copy { max-width: 29rem; }
-  }
-
-  /* Wide screens center the copy, so the house moves out with it. */
-  @media (min-width: 1600px) {
-    .hero-stage { right: 0; }
-    .hero-stage img { object-position: 78% 58%; }
   }
 </style>
 

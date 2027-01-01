@@ -20,6 +20,10 @@
 
     --header-h: 4.5rem;
 
+    /* Side margin shared by the desktop header and hero. It grows with the
+       screen, and on very wide screens it centers the group. */
+    --edge: max(3rem, 14.2% - 7.65rem, 50% - 65.625rem);
+
     --line: #e4dbcc;
     --line-strong: #94836c;
     --line-dark: rgba(250, 247, 242, 0.14);
@@ -41,6 +45,10 @@
     font-size: theme("fontSize.body[0]");
     min-height: 100vh;
   }
+
+  /* The full-width room pictures are sized in vw, which counts the scrollbar.
+     Clip that sliver so the page never scrolls sideways. */
+  main { overflow-x: clip; }
 
   h1, h2, h3 {
     font-family: theme("fontFamily.display");

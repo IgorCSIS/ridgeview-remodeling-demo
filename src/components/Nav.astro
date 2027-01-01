@@ -55,7 +55,7 @@ const showCall = cta !== "home";
   </div>
 </div>
 
-<header class="site-header sticky top-0 z-40" style="height: var(--header-h)">
+<header class:list={["site-header sticky top-0 z-40", { "site-header-wide": cta !== "home" }]} style="height: var(--header-h)">
   <nav class="mx-auto flex h-full max-w-content items-center justify-between gap-6 px-5 sm:px-8" aria-label="Primary">
     <a href="#top" class="brand" aria-label={`${business.name}, home`}>
       <img src={badge.src} alt="" width="46" height="46" />
@@ -138,6 +138,11 @@ const showCall = cta !== "home";
 )}
 
 <style>
+  /* Desktop home page: same side margins as the hero below it. */
+  @media (min-width: 1200px) {
+    .site-header-wide nav { max-width: none; padding-inline: var(--edge); }
+  }
+
   .nav-call { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-width: 2.75rem; min-height: 2.75rem; font-size: 0.9375rem; font-weight: 600; color: theme("colors.ink.800"); }
   .nav-call :global(svg) { color: theme("colors.ember.700"); }
   #mobile-cta.is-visible { transform: translateY(0); pointer-events: auto; box-shadow: inset 0 1px 0 rgba(255, 250, 240, 0.8), 0 -14px 30px -20px rgba(74, 32, 10, 0.6); }
