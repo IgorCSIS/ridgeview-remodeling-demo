@@ -5,7 +5,7 @@
  * because the fear is not the construction, it is being left in the dark.
  */
 import { process } from "../data/content";
-import Icon from "@components/Icon.astro";
+import { withBase } from "../lib/paths";
 import divider from "@assets/section-divider.svg?raw";
 ---
 
@@ -13,19 +13,16 @@ import divider from "@assets/section-divider.svg?raw";
 
 <section id="process" class="band-dark py-section lg:py-section-lg">
   <div class="mx-auto max-w-content px-5 sm:px-8">
-    <div class="max-w-2xl" data-reveal>
+    <div class="sec-head" data-reveal>
       <h2 class="t-h2 text-sand-50">{process.title}</h2>
-      <p class="t-lead mt-5 !text-sand-400">{process.intro}</p>
+      <p class="t-lead !text-sand-400">{process.intro}</p>
     </div>
 
-    <ol class="mt-8 grid gap-4 lg:mt-12 lg:grid-cols-3 lg:gap-5" data-stagger>
+    <ol class="steps" data-stagger>
       {process.steps.map((step, i) => (
         <li class="card flex flex-col p-5 lg:p-7" data-reveal data-reveal-delay={i * 80}>
-          <div class="flex items-center justify-between">
-            <Icon name={step.icon as any} class="h-8 w-8 text-accentDark lg:h-9 lg:w-9" />
-            <span class="text-small font-semibold text-sand-400">{step.step}</span>
-          </div>
-          <h3 class="t-h3 mt-3 lg:mt-5 text-sand-50">{step.name}</h3>
+          <img class="step-art" src={withBase(`scenes/step-${step.art}.webp`)} alt="" width="1040" height="700" loading="lazy" decoding="async" />
+          <h3 class="step-name"><span aria-hidden="true">{i + 1}</span>{step.name}</h3>
           <p class="t-body mt-2 flex-1 text-small text-sand-400">{step.body}</p>
           <p class="mt-5 text-small text-sand-100">
             <span class="font-semibold">What you get: </span>{step.deliverable}
@@ -37,3 +34,13 @@ import divider from "@assets/section-divider.svg?raw";
 </section>
 
 <div class="rotate-180 text-ink-800 [&>svg]:block [&>svg]:h-auto [&>svg]:w-full" aria-hidden="true" set:html={divider} />
+
+<style>
+  .steps { display: grid; gap: 4.5rem; margin-top: 5rem; }
+  /* Each scene stands on its card and breaks the top edge. */
+  .step-art { display: block; width: calc(100% + 1.5rem); max-width: none; height: auto; margin: -5.5rem -0.75rem 0.5rem; pointer-events: none; }
+  .step-name { display: flex; align-items: center; gap: 0.75rem; font-family: theme("fontFamily.display"); font-size: 1.625rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; color: theme("colors.sand.50"); }
+  .step-name span { display: grid; flex: none; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: linear-gradient(145deg, #f7dca6, #c98f3d 60%, #8f5c1f); box-shadow: inset 0 1px 0 rgba(255, 248, 225, 0.8), 0 3px 6px -1px rgba(0, 0, 0, 0.5); font-size: 1.125rem; letter-spacing: 0; color: #2f1804; }
+  @media (min-width: 640px) and (max-width: 1023px) { .step-art { width: 70%; margin-inline: auto; } }
+  @media (min-width: 1024px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: 7rem; } .step-art { width: calc(100% + 3rem); margin: -7rem -1.5rem 0.75rem; } }
+</style>

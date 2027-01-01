@@ -23,11 +23,12 @@ import { withBase } from "../lib/paths";
 
 <Layout title={`Thanks | ${business.name}`} description="We got your request." noindex={true} navCta="home" includeCatalog={false}>
   <section class="band-dark">
-    <div class="mx-auto max-w-content px-5 py-16 sm:px-8 sm:py-24">
+    <div class="mx-auto max-w-content px-5 py-16 sm:px-8 sm:py-24 lg:flex lg:items-center lg:justify-between lg:gap-12">
       <div class="max-w-2xl">
         <h1 class="t-display mt-6 text-sand-50">{thanks.title}</h1>
         <p class="t-lead mt-6 !text-sand-400">{thanks.body}</p>
       </div>
+      <img class="mx-auto mt-10 w-64 lg:m-0 lg:w-96" src={withBase("scenes/phone.webp")} alt="" width="960" height="800" decoding="async" />
     </div>
   </section>
 

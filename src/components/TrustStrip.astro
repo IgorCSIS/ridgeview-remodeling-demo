@@ -3,22 +3,29 @@
  * Trust strip, immediately under the hero so the proof lands while the hero
  * claim is still on screen.
  *
- * Text, not badge images. A row of association logos reads as decoration; a
- * plain statement reads as a fact. "Licensed and insured" carries a "(demo)"
+ * Plain statements, each with one small object from the same set as the rest
+ * of the page. No association logos, which read as decoration. "Licensed and insured" carries a "(demo)"
  * marker because this brand is fictional and a real license number here
  * would be a fabrication that could collide with a real licensee.
  */
 import { trustStrip } from "../data/content";
-import Icon from "@components/Icon.astro";
+import { withBase } from "../lib/paths";
 ---
 
-<section aria-label="At a glance" class="bg-[#e9dccb]">
-  <ul class="mx-auto grid max-w-content grid-cols-2 gap-x-6 gap-y-3 px-5 py-5 sm:px-8 md:flex md:items-center md:justify-between">
+<section aria-label="At a glance" class="strip">
+  <ul class="mx-auto grid max-w-content grid-cols-2 gap-x-4 gap-y-2 px-5 py-4 sm:px-8 md:flex md:items-center md:justify-between">
     {trustStrip.map((item) => (
-      <li class="flex items-center gap-2 text-small font-medium text-ink-600">
-        <Icon name="check" class="h-4 w-4 shrink-0 text-ember-600" />
-        {item}
+      <li class="strip-item">
+        <img src={withBase(`scenes/mark-${item.art}.webp`)} alt="" width="192" height="192" decoding="async" />
+        {item.label}
       </li>
     ))}
   </ul>
 </section>
+
+<style>
+  .strip { background: #e9dccb; }
+  .strip-item { display: flex; align-items: center; gap: 0.5rem; font-size: 1rem; font-weight: 600; line-height: 1.25; color: theme("colors.ink.700"); }
+  .strip-item img { flex: none; width: 3.5rem; height: 3.5rem; }
+  @media (min-width: 768px) { .strip-item img { width: 4.5rem; height: 4.5rem; } }
+</style>

@@ -175,6 +175,7 @@ export function initEstimator(): void {
   const noteEl = root.querySelector<HTMLElement>("[data-estimate-note]");
   const finishNote = root.querySelector<HTMLElement>("[data-estimate-finish-note]");
   const pictures = Array.from(root.querySelectorAll<HTMLElement>("[data-estimate-room]"));
+  const boards = Array.from(root.querySelectorAll<HTMLElement>("[data-estimate-board]"));
   const send = root.querySelector<HTMLButtonElement>("[data-estimate-send]");
 
   let project: ProjectId = "kitchen";
@@ -196,6 +197,10 @@ export function initEstimator(): void {
     });
     pictures.forEach((picture) => {
       picture.classList.toggle("is-shown", picture.dataset.estimateRoom === project);
+    });
+
+    boards.forEach((board) => {
+      board.classList.toggle("is-shown", board.dataset.estimateBoard === finish);
     });
 
     const band = currentBand();

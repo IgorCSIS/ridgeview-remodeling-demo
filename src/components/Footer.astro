@@ -39,8 +39,15 @@ const primaryCta =
     : { label: hero.primaryCta.label, href: hero.primaryCta.href };
 ---
 
-<footer class="band-dark relative z-10 mt-0">
-  <div class="mx-auto max-w-content px-5 py-16 sm:px-8">
+<div class="evening" aria-hidden="true">
+  <picture>
+    <source media="(max-width: 767px)" srcset={withBase("scenes/evening-phone.webp")} width="1000" height="880" />
+    <img src={withBase("scenes/evening.webp")} alt="" width="2880" height="880" loading="lazy" decoding="async" />
+  </picture>
+</div>
+
+<footer class="band-dark foot relative z-10 mt-0">
+  <div class="mx-auto max-w-content px-5 pb-12 pt-6 sm:px-8">
     <div class="grid gap-12 md:grid-cols-12">
       <div class="md:col-span-5">
         <span class="brand">
@@ -81,3 +88,14 @@ const primaryCta =
     </div>
   </div>
 </footer>
+
+<style>
+  /* Evening over East County. The sky starts as the page's own ground, and the
+     hills run down into the footer, so there is no edge at either end. */
+  .evening { position: relative; z-index: 2; overflow: hidden; background: linear-gradient(#e2d0be, #f0cfa6 30%, #f3c08c 46%, #0f2740 72%); }
+  .evening img { display: block; width: 100%; height: auto; }
+  .evening::after { content: ""; position: absolute; inset: auto 0 -1px; height: 26%; background: linear-gradient(transparent, theme("colors.ink.800")); }
+  .foot { background-image: none; }
+  .foot::before { display: none; }
+  @media (min-width: 2200px) { .evening img { height: 42rem; object-fit: cover; object-position: 50% 100%; } }
+</style>

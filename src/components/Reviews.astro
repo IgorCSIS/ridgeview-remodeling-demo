@@ -10,27 +10,31 @@
  * because the credibility lives in what the review describes.
  */
 import { reviews } from "../data/content";
+import { withBase } from "../lib/paths";
 ---
 
 <section id="reviews" class="ground py-section lg:py-section-lg">
   <div class="mx-auto max-w-content px-5 sm:px-8">
-    <div class="max-w-2xl" data-reveal>
+    <div class="sec-head" data-reveal>
       <h2 class="t-h2">{reviews.title}</h2>
-      <p class="mt-5 max-w-[60ch] text-body text-ink-600">
+      <p class="max-w-[60ch] text-body text-ink-600">
         {reviews.disclaimer}
       </p>
     </div>
 
     <!-- Phones swipe through the reviews; wider screens see all four. -->
-    <ul class="reviews mt-8" data-stagger tabindex="0" aria-label="Sample reviews">
+    <ul class="reviews" data-stagger tabindex="0" aria-label="Sample reviews">
       {reviews.items.map((item, i) => (
         <li class="card p-6 sm:p-7" data-reveal data-reveal-delay={i * 70}>
-          <p class="mb-3 text-small font-semibold text-ink-500">Sample review</p>
+          <!-- The object comes from the story: the old pipe, the Friday
+               updates, the key to the ADU, the milestone payments. -->
+          <img class="review-art" src={withBase(`scenes/review-${item.art}.webp`)} alt="" width="520" height="520" loading="lazy" decoding="async" />
+          <div class="review-who">
+            <p class="review-job">{item.project}</p>
+            <p class="mt-1 text-small text-ink-600">{item.name}, {item.city}</p>
+            <p class="mt-1 text-small font-semibold text-ink-500">Sample review</p>
+          </div>
           <p class="review-body">{item.body}</p>
-          <p class="mt-6 text-small font-semibold text-ink-800">
-            {item.name}
-            <span class="font-normal text-ink-500"> · {item.city} · {item.project}</span>
-          </p>
         </li>
       ))}
     </ul>
@@ -40,11 +44,16 @@ import { reviews } from "../data/content";
 <style>
   .review-body { font-family: theme("fontFamily.display"); font-size: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem); font-weight: 500; letter-spacing: -0.012em; line-height: 1.4; color: theme("colors.ink.900"); }
 
+  .reviews > li { position: relative; }
+  .review-art { position: absolute; top: -3.25rem; right: -0.25rem; width: 9.75rem; height: 9.75rem; }
+  .review-who { display: flex; flex-direction: column; justify-content: flex-end; min-height: 6.25rem; margin-bottom: 1.25rem; padding-right: 7.75rem; }
+  .review-job { font-family: theme("fontFamily.display"); font-size: 1.25rem; font-weight: 650; letter-spacing: -0.015em; line-height: 1.15; color: theme("colors.ember.700"); }
+
   .reviews {
     display: flex;
     gap: 1rem;
     margin-inline: -1.25rem;
-    padding: 0.25rem 1.25rem 3rem;
+    padding: 4rem 1.25rem 3rem;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: 1.25rem;
@@ -54,6 +63,10 @@ import { reviews } from "../data/content";
   .reviews > li { flex: 0 0 86%; scroll-snap-align: start; }
 
   @media (min-width: 640px) {
-    .reviews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-inline: 0; padding: 0; overflow: visible; }
+    .reviews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem 1.5rem; margin-inline: 0; padding: 5.5rem 0 0; overflow: visible; }
+  }
+  @media (min-width: 1100px) {
+    .review-art { top: -4.5rem; right: 0.75rem; width: 14rem; height: 14rem; }
+    .review-who { padding-right: 13rem; }
   }
 </style>

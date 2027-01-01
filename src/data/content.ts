@@ -73,10 +73,10 @@ export const hero = {
 } as const;
 
 export const trustStrip = [
-  "Based in East County",
-  "Licensed & insured (demo)",
-  "Our own crews",
-  "Fixed-price quotes",
+  { art: "pin", label: "Based in East County" },
+  { art: "shield", label: "Licensed & insured (demo)" },
+  { art: "hat", label: "Our own crews" },
+  { art: "tag", label: "Fixed-price quotes" },
 ] as const;
 
 export const rooms = {
@@ -86,6 +86,14 @@ export const rooms = {
   // the pictures are rendered models, not photographs of real jobs.
   intro:
     "The crew that starts your project is the crew that finishes it. Drag each picture to see the room before and after. These are demonstration models, not client photos.",
+  // The four stone blocks beside the intro. Each label jumps to its service.
+  // "at" is the middle of the block in the picture, left to right.
+  blocks: [
+    { label: "Kitchens", href: "#room-kitchen", at: 17.9 },
+    { label: "Bathrooms", href: "#room-bath", at: 39 },
+    { label: "ADUs", href: "#room-garage", at: 61 },
+    { label: "Whole homes", href: "#whole-home", at: 82.2 },
+  ],
   // These are typical East County ranges for the demo brand. A real
   // contractor adopting this site must replace them with their own numbers.
   items: [
@@ -171,6 +179,15 @@ export const estimator = {
 } as const;
 
 export const serviceArea = {
+  mapAlt: "A wooden relief model of East County San Diego with a pin in El Cajon, La Mesa, Santee, Alpine, and Rancho San Diego.",
+  // Where each pin head lands in public/scenes/map.webp, in percent.
+  pins: [
+    { name: "El Cajon", side: "right", x: 37.1, y: 43.8 },
+    { name: "La Mesa", side: "left", x: 24.3, y: 49.6 },
+    { name: "Santee", side: "top", x: 35.3, y: 35.0 },
+    { name: "Alpine", side: "top", x: 77.0, y: 33.8 },
+    { name: "Rancho San Diego", side: "right", x: 42.5, y: 54.3 },
+  ],
   title: "Where we work",
   body: "Our crews live here, so we know the local inspectors, the permit desks, and the older housing stock.",
 } as const;
@@ -182,21 +199,21 @@ export const process = {
     "The part most people dread is not the construction. It is being left in the dark. Here is exactly what happens and when.",
   steps: [
     {
-      icon: "visit",
+      art: "visit",
       step: "01",
       name: "Call and walkthrough",
       body: "Call us and we set a walkthrough at your house. We measure, look at what is behind the walls, and listen.",
       deliverable: "A same-week visit and a straight answer on the rough cost range.",
     },
     {
-      icon: "quote",
+      art: "quote",
       step: "02",
       name: "Written quote",
       body: "You get a line-item quote with the scope, the materials, the price, and the start date. No vague allowances buried in the total.",
       deliverable: "The full quote in writing within five business days.",
     },
     {
-      icon: "build",
+      art: "build",
       step: "03",
       name: "Build",
       body: "One crew, one lead, one schedule posted in your house. You get a written update every Friday, including anything that slipped and why.",
@@ -218,24 +235,28 @@ export const reviews = {
       name: "Homeowner",
       city: "La Mesa",
       project: "Bathroom remodel",
+      art: "bath",
       body: "They gave us a fixed price and a finish date, and they hit both. The crew was the same three guys every day. When they found old galvanized pipe behind the shower, they showed me, priced it, and waited for my okay.",
     },
     {
       name: "Homeowner",
       city: "Santee",
       project: "Kitchen remodel",
+      art: "kitchen",
       body: "Our kitchen took eight weeks, which is exactly what the quote said. We had a temporary sink in the laundry room the whole time. I got a written update every Friday, so I never had to chase anyone for an answer.",
     },
     {
       name: "Homeowner",
       city: "El Cajon",
       project: "Detached ADU",
+      art: "adu",
       body: "We built a detached ADU for my mother. Permitting took longer than anyone wanted, but they told us that upfront and kept us posted every step. The build itself ran on schedule. She moved in two weeks after final inspection.",
     },
     {
       name: "Homeowner",
       city: "Alpine",
       project: "Whole-home remodel",
+      art: "whole",
       body: "We had been burned by a contractor who vanished with our deposit. Ridgeview showed us the payment schedule tied to milestones before we signed. We never paid ahead of the work. That alone made the whole thing easier to sleep through.",
     },
   ],

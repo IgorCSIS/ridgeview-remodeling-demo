@@ -113,6 +113,9 @@
      --------------------------------------------------------------- */
   .t-display { @apply font-display text-display font-semibold; }
   .t-h2 { @apply font-display text-h2; font-weight: 650; }
+  /* Section heading: title on the left, its intro on the right once there is room. */
+  .sec-head { display: grid; gap: 1.25rem; }
+  @media (min-width: 1024px) { .sec-head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem; align-items: end; } .sec-head > :last-child { padding-bottom: 0.5rem; } }
   .t-h3 { @apply font-display text-h3 font-semibold; }
   .t-lead { @apply text-lead text-ink-600; max-width: 44ch; }
   .t-body { @apply text-body; max-width: 68ch; }

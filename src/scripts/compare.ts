@@ -46,15 +46,38 @@ export function initCompare(): void {
       gsap.to(state, { at, duration: still ? 0 : seconds, ease: "power3.out", overwrite: true, onUpdate: paint, onComplete: paint });
     };
 
+    // A finger that lands here may only be scrolling the page. Wait until it
+    // moves sideways, or lifts again as a tap, before the divider follows it.
+    let touch: { x: number; y: number } | undefined;
+
     figure.addEventListener("pointerdown", (event) => {
       if (event.button !== 0) return;
+      if (event.pointerType === "touch") {
+        touch = { x: event.clientX, y: event.clientY };
+        return;
+      }
       take();
       figure.setPointerCapture(event.pointerId);
       follow(event, 0.35);
     });
     figure.addEventListener("pointermove", (event) => {
+      if (touch) {
+        const dx = Math.abs(event.clientX - touch.x);
+        if (dx < 8 || dx < Math.abs(event.clientY - touch.y)) return;
+        touch = undefined;
+        take();
+        figure.setPointerCapture(event.pointerId);
+      }
       if (figure.hasPointerCapture(event.pointerId)) follow(event, 0.12);
     });
+
+    figure.addEventListener("pointerup", (event) => {
+      if (!touch) return;
+      touch = undefined;
+      take();
+      follow(event, 0.35);
+    });
+    figure.addEventListener("pointercancel", () => { touch = undefined; });
 
     range.addEventListener("input", () => {
       take();

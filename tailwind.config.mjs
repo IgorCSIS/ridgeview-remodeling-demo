@@ -88,7 +88,7 @@ export default {
       },
       transitionDuration: { 140: "140ms", 320: "320ms", 420: "420ms", 560: "560ms", 640: "640ms" },
 
-      spacing: { section: "3.5rem", "section-lg": "7rem" },
+      spacing: { section: "3.5rem", "section-lg": "6rem" },
       maxWidth: { content: "72rem" },
     },
   },
