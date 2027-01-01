@@ -238,12 +238,8 @@ const resting = hero.daylight.stops.findIndex((stop) => stop.id === "golden");
 
   /* Wide screens center the copy, so the house moves out with it. */
   @media (min-width: 1600px) {
-    .hero-stage {
-      right: calc((100vw - 72rem) / 2 - 5rem);
-      -webkit-mask-image: linear-gradient(to left, transparent, #000 10%);
-      mask-image: linear-gradient(to left, transparent, #000 10%);
-    }
-    .hero-stage img { object-position: 100% 58%; }
+    .hero-stage { right: 0; }
+    .hero-stage img { object-position: 78% 58%; }
   }
 </style>
 
