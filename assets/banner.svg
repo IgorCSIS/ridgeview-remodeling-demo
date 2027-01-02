@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="280" viewBox="0 0 1280 280" role="img" aria-labelledby="banner-title banner-desc">
   <title id="banner-title">Ridgeview Remodeling</title>
-  <desc id="banner-desc">East County San Diego flagship contractor showcase. Built by Nifty Studio with Astro, GSAP, Lenis, and Cloudflare Pages.</desc>
+  <desc id="banner-desc">East County San Diego flagship contractor showcase. Built by Lima Lane Studio with Astro, GSAP, Lenis, and Cloudflare Pages.</desc>
   <defs>
     <pattern id="blueprint-minor" width="32" height="32" patternUnits="userSpaceOnUse">
       <path d="M32 0H0V32" fill="none" stroke="#FAF7F2" stroke-opacity="0.055" stroke-width="1"/>

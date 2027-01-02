@@ -1,8 +1,26 @@
-# Demo site for a fictional contractor brand, built as a portfolio sample.
+# A demo site by Igor Lima, Lima Lane Studio. The business shown is fictional.
+#
+# This demo stays out of search. Search engines must be able to open the
+# pages to see the noindex rule, so they are not blocked here.
+# The design, artwork and writing belong to Igor Lima, all rights reserved,
+# except where credited to someone else. Do not copy or republish them, or
+# use them to train AI models.
+
 User-agent: *
+Content-Signal: search=no, ai-input=no, ai-train=no
 Allow: /
 
-# The thank-you page is a post-conversion destination, not a landing page.
-Disallow: /thanks/
-
-Sitemap: /sitemap-index.xml
+# Crawlers that collect pages for AI training or AI search.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: Amazonbot
+User-agent: Bytespider
+User-agent: Google-Extended
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: meta-webindexer
+User-agent: Amzn-SearchBot
+Disallow: /

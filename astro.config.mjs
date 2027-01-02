@@ -1,7 +1,6 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import tailwind from "@astrojs/tailwind";
-import sitemap from "@astrojs/sitemap";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
@@ -44,11 +43,6 @@ export default defineConfig({
       // We inject Tailwind's base stylesheet ourselves in global.css so our
       // own base layer can sit alongside it rather than fight it.
       applyBaseStyles: false,
-    }),
-    sitemap({
-      // The thank-you page is a post-conversion destination, not a landing
-      // page. It carries noindex, so keep it out of the sitemap too.
-      filter: (page) => !page.includes("/thanks"),
     }),
   ],
   vite: {

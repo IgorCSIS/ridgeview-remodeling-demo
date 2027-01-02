@@ -28,16 +28,17 @@ export const business = {
   email: "hello@ridgeviewremodeling.example",
   region: "East County San Diego",
   cities: ["El Cajon", "La Mesa", "Santee", "Alpine", "Rancho San Diego"],
-  portfolioUrl: "https://niftystudio.pages.dev/",
+  portfolioUrl: "https://limalane.com/",
   builtBy: "Igor Lima",
-  studio: "Nifty Studio",
+  studio: "Lima Lane Studio",
+  studioShort: "Lima Lane",
 } as const;
 
 export const demoNotice = {
   short: "Demo site",
-  body: "Ridgeview Remodeling is a fictional company. This site was built by Igor Lima of Nifty Studio to show how a contractor's website should work.",
+  body: "Ridgeview Remodeling is a fictional company. This site was built by Lima Lane Studio to show how a contractor's website should work.",
   linkLabel: "See who built it",
-  linkHref: "https://niftystudio.pages.dev/",
+  linkHref: "https://limalane.com/",
 } as const;
 
 export const meta = {
@@ -423,6 +424,5 @@ export const footer = {
   blurb:
     "Ridgeview Remodeling. Kitchens, bathrooms, ADUs, and whole-home remodels in East County San Diego. Serving El Cajon, La Mesa, Santee, Alpine, and Rancho San Diego.",
   demoNotice:
-    "Ridgeview Remodeling is a fictional brand. This site is a portfolio sample built by Igor Lima of Nifty Studio to demonstrate design and copywriting work.",
-  creditLabel: "Nifty Studio / Igor Lima",
+    "Ridgeview Remodeling is a fictional brand. This site is a portfolio sample made to demonstrate design and copywriting work.",
 } as const;
