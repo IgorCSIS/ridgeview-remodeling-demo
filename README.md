@@ -29,7 +29,7 @@ SITE_URL=https://ridgeview-demo.pages.dev BASE_PATH=/ npm run build
 
 ## License
 
-MIT. See [LICENSE](LICENSE). The code is free to reuse. The Ridgeview name and mark are demo material.
+All rights reserved. See [LICENSE](LICENSE). The Ridgeview name and mark are demo material.
 
 ---
 
